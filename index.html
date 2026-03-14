@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArmAvia — Domestic Flights</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ARM<span>AVIA</span></div>
+  <ul>
+    <li><a href="index.html" class="active">Flights</a></li>
+    <li><a href="pages/schedule.html">Schedule</a></li>
+    <li><a href="pages/my-trips.html">My Trips</a></li>
+    <li><a href="pages/contact.html">Contact</a></li>
+    <li><a href="pages/checkin.html" style="color:var(--orange);font-weight:700">Check-In</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth">
+    <button class="nav-btn-outline" onclick="openAuth('login')">Log In</button>
+    <button class="nav-btn" onclick="openAuth('register')">Sign Up</button>
+  </div>
+  <div class="nav-user" id="nav-user">
+    <div class="nav-avatar" id="nav-avatar" title="My Account">A</div>
+    <span class="nav-username" id="nav-username">User</span>
+    <button class="nav-signout" onclick="signOut()">Sign out</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="cloud-lines"></div>
+  <div class="plane-icon">✈</div>
+  <div class="hero-content">
+    <div class="hero-tag">Armenia's Domestic Airline</div>
+    <h1>FLY <span class="orange">ARMENIA</span><br>YOUR WAY</h1>
+    <p>Book domestic flights across Armenia — fast, affordable, and reliable with ArmAvia.</p>
+  </div>
+</section>
+
+<!-- BOOKING CARD -->
+<div class="booking-wrap">
+  <div class="booking-card">
+    <div class="tabs">
+      <button class="tab active" onclick="setTab(this,'one')">One Way</button>
+      <button class="tab" onclick="setTab(this,'round')">Round Trip</button>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>From</label>
+        <select id="from">
+          <option value="">Select city</option>
+          <option value="EVN">Yerevan (EVN)</option>
+          <option value="LWN">Gyumri (LWN)</option>
+          <option value="VAG">Vanadzor</option>
+          <option value="KAP">Kapan</option>
+          <option value="SIS">Sisian</option>
+          <option value="STV">Stepanavan</option>
+          <option value="BRD">Berd</option>
+          <option value="GVR">Gavar</option>
+          <option value="VRD">Vardenis</option>
+          <option value="JRM">Jermuk</option>
+          <option value="MGR">Meghri</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>To</label>
+        <select id="to">
+          <option value="">Select city</option>
+          <option value="EVN">Yerevan (EVN)</option>
+          <option value="LWN">Gyumri (LWN)</option>
+          <option value="VAG">Vanadzor</option>
+          <option value="KAP">Kapan</option>
+          <option value="SIS">Sisian</option>
+          <option value="STV">Stepanavan</option>
+          <option value="BRD">Berd</option>
+          <option value="GVR">Gavar</option>
+          <option value="VRD">Vardenis</option>
+          <option value="JRM">Jermuk</option>
+          <option value="MGR">Meghri</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Departure</label>
+        <input type="date" id="dep" />
+      </div>
+      <div class="field">
+        <label>Passengers</label>
+        <select id="pax">
+          <option>1 Adult</option>
+          <option>2 Adults</option>
+          <option>3 Adults</option>
+          <option>4 Adults</option>
+        </select>
+      </div>
+      <div>
+        <button class="search-btn" onclick="searchFlights()">SEARCH</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results" id="results">
+  <div class="results-header" id="results-title">AVAILABLE FLIGHTS</div>
+  <div id="flights-list"></div>
+</div>
+
+<!-- POPULAR ROUTES -->
+<div class="section">
+  <div class="section-title">POPULAR <span>ROUTES</span></div>
+  <div class="section-sub">Most booked domestic connections this month</div>
+  <div class="routes-grid">
+    <div class="route-card" onclick="quickBook('EVN','LWN')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Gyumri</div>
+      <div class="route-freq">✈ Daily flights</div>
+      <div class="route-meta"><div class="route-price">AMD 8,500</div><div class="route-duration">45 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','KAP')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Kapan</div>
+      <div class="route-freq">✈ 4x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 11,200</div><div class="route-duration">55 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','GVR')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Gavar</div>
+      <div class="route-freq">✈ 4x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 8,900</div><div class="route-duration">50 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','JRM')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Jermuk</div>
+      <div class="route-freq">✈ 4x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 10,200</div><div class="route-duration">60 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','MGR')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Meghri</div>
+      <div class="route-freq">✈ 3x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 14,500</div><div class="route-duration">75 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','STV')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Stepanavan</div>
+      <div class="route-freq">✈ Daily flights</div>
+      <div class="route-meta"><div class="route-price">AMD 7,200</div><div class="route-duration">40 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','BRD')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Berd</div>
+      <div class="route-freq">✈ 3x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 9,800</div><div class="route-duration">60 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','VRD')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Vardenis</div>
+      <div class="route-freq">✈ 3x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 10,500</div><div class="route-duration">60 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','SIS')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Sisian</div>
+      <div class="route-freq">✈ 2x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 13,500</div><div class="route-duration">65 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('LWN','EVN')">
+      <div class="route-cities">Gyumri <span class="route-arrow">→</span> Yerevan</div>
+      <div class="route-freq">✈ Daily flights</div>
+      <div class="route-meta"><div class="route-price">AMD 8,500</div><div class="route-duration">45 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('EVN','VAG')">
+      <div class="route-cities">Yerevan <span class="route-arrow">→</span> Vanadzor</div>
+      <div class="route-freq">✈ 3x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 7,800</div><div class="route-duration">40 min</div></div>
+    </div>
+    <div class="route-card" onclick="quickBook('KAP','EVN')">
+      <div class="route-cities">Kapan <span class="route-arrow">→</span> Yerevan</div>
+      <div class="route-freq">✈ 4x weekly</div>
+      <div class="route-meta"><div class="route-price">AMD 11,200</div><div class="route-duration">55 min</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ARM<span>AVIA</span></div>
+  <p>© 2026 ArmAvia Domestic Airlines · Yerevan, Armenia</p>
+  <p style="color:var(--gray);font-size:0.75rem;">This is a demo website</p>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="auth-modal">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="atab-login" onclick="switchAuthTab('login')">Log In</button>
+      <button class="auth-tab" id="atab-register" onclick="switchAuthTab('register')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="auth-panel show" id="panel-login">
+      <div class="auth-title">WELCOME <span>BACK</span></div>
+      <div class="auth-sub">Log in to manage your bookings and trips.</div>
+      <div class="auth-error" id="login-error"></div>
+      <div class="auth-field">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="your@email.com" />
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <div class="pw-toggle">
+          <input type="password" id="login-pw" placeholder="••••••••" />
+          <button class="pw-eye" onclick="togglePw('login-pw', this)">👁</button>
+        </div>
+      </div>
+      <button class="auth-submit" onclick="doLogin()">LOG IN</button>
+      <div class="auth-switch">Don't have an account? <a onclick="switchAuthTab('register')">Sign up free</a></div>
+    </div>
+
+    <!-- REGISTER PANEL -->
+    <div class="auth-panel" id="panel-register">
+      <div class="auth-success-wrap" id="reg-success">
+        <div class="success-icon">✅</div>
+        <h3>ACCOUNT CREATED!</h3>
+        <p>Welcome to ArmAvia.<br>You are now logged in.</p>
+      </div>
+      <div id="reg-form">
+        <div class="auth-title">CREATE <span>ACCOUNT</span></div>
+        <div class="auth-sub">Join ArmAvia and book flights in seconds.</div>
+        <div class="auth-error" id="reg-error"></div>
+        <div class="auth-field-row">
+          <div class="auth-field">
+            <label>First Name</label>
+            <input type="text" id="reg-fname" placeholder="Ani" />
+          </div>
+          <div class="auth-field">
+            <label>Last Name</label>
+            <input type="text" id="reg-lname" placeholder="Petrosyan" />
+          </div>
+        </div>
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="your@email.com" />
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <div class="pw-toggle">
+            <input type="password" id="reg-pw" placeholder="Min. 6 characters" />
+            <button class="pw-eye" onclick="togglePw('reg-pw', this)">👁</button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label>Confirm Password</label>
+          <div class="pw-toggle">
+            <input type="password" id="reg-pw2" placeholder="Repeat password" />
+            <button class="pw-eye" onclick="togglePw('reg-pw2', this)">👁</button>
+          </div>
+        </div>
+        <button class="auth-submit" onclick="doRegister()">CREATE ACCOUNT</button>
+        <div class="auth-switch">Already have an account? <a onclick="switchAuthTab('login')">Log in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div id="modal-booking">
+      <div class="step-indicator" style="margin-bottom:18px">
+        <div class="step done"><div class="step-num">✓</div> Flight</div>
+        <div class="step-line"></div>
+        <div class="step active"><div class="step-num">2</div> Details</div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">3</div> Payment</div>
+      </div>
+      <h2>BOOK <span>FLIGHT</span></h2>
+      <p id="modal-desc">Complete your booking details below</p>
+      <div class="modal-field">
+        <label>Full Name</label>
+        <input type="text" placeholder="e.g. Ani Petrosyan" id="m-name" />
+      </div>
+      <div class="modal-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" id="m-email" />
+      </div>
+      <div class="modal-field">
+        <label>Passport / ID Number</label>
+        <input type="text" placeholder="AB1234567" id="m-pass" />
+      </div>
+      <div class="modal-row">
+        <button class="modal-confirm" onclick="proceedToPayment()">NEXT: PAYMENT →</button>
+        <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon">🎫</div>
+      <h3>BOOKING CONFIRMED!</h3>
+      <p>Your ticket has been sent to your email.<br>Welcome aboard ArmAvia!</p>
+      <button class="modal-confirm" style="margin-top:20px;width:100%" onclick="closeModal()">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payment-modal">
+  <div class="modal" style="max-width:500px">
+    <div id="payment-form">
+      <div class="step-indicator" style="margin-bottom:18px">
+        <div class="step done"><div class="step-num">✓</div> Flight</div>
+        <div class="step-line"></div>
+        <div class="step done"><div class="step-num">✓</div> Details</div>
+        <div class="step-line"></div>
+        <div class="step active"><div class="step-num">3</div> Payment</div>
+      </div>
+
+      <h2>PAYMENT <span>DETAILS</span></h2>
+      <p id="payment-summary" style="color:var(--gray);font-size:0.82rem;margin-bottom:20px"></p>
+
+      <!-- Card type selector -->
+      <div style="display:flex;gap:10px;margin-bottom:20px">
+        <div class="card-type-btn active" onclick="selectCard(this,'visa')" data-type="visa">
+          <span style="font-size:1.2rem">💳</span> Visa
+        </div>
+        <div class="card-type-btn" onclick="selectCard(this,'mastercard')" data-type="mastercard">
+          <span style="font-size:1.2rem">💳</span> Mastercard
+        </div>
+        <div class="card-type-btn" onclick="selectCard(this,'amex')" data-type="amex">
+          <span style="font-size:1.2rem">💳</span> Amex
+        </div>
+      </div>
+
+      <!-- Visual card preview -->
+      <div class="card-preview" id="card-preview">
+        <div class="card-preview-top">
+          <div class="card-chip">▬▬</div>
+          <div class="card-type-logo" id="card-logo">VISA</div>
+        </div>
+        <div class="card-number-display" id="card-display">•••• •••• •••• ••••</div>
+        <div class="card-preview-bottom">
+          <div>
+            <div class="card-preview-label">CARD HOLDER</div>
+            <div class="card-preview-value" id="card-name-display">FULL NAME</div>
+          </div>
+          <div>
+            <div class="card-preview-label">EXPIRES</div>
+            <div class="card-preview-value" id="card-exp-display">MM/YY</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment fields -->
+      <div class="modal-field" style="margin-top:18px">
+        <label>Card Number</label>
+        <input type="text" id="p-card" placeholder="1234 5678 9012 3456" maxlength="19"
+               oninput="formatCard(this)" style="letter-spacing:2px;font-size:1rem" />
+      </div>
+      <div class="modal-field">
+        <label>Cardholder Name</label>
+        <input type="text" id="p-name" placeholder="ANI PETROSYAN" oninput="updateCardPreview()" style="text-transform:uppercase" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="modal-field">
+          <label>Expiry Date</label>
+          <input type="text" id="p-exp" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" />
+        </div>
+        <div class="modal-field">
+          <label>CVV</label>
+          <input type="text" id="p-cvv" placeholder="•••" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')" />
+        </div>
+      </div>
+
+      <div class="payment-total" id="payment-total">
+        <span>Total Amount</span>
+        <span id="payment-amount" style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--orange);letter-spacing:1px"></span>
+      </div>
+
+      <div class="payment-error" id="payment-error"></div>
+
+      <div class="modal-row" style="margin-top:16px">
+        <button class="modal-confirm" id="pay-btn" onclick="processPayment()">🔒 PAY NOW</button>
+        <button class="modal-cancel" onclick="backToDetails()">← Back</button>
+      </div>
+      <p style="text-align:center;font-size:0.7rem;color:var(--gray);margin-top:12px">🔒 256-bit SSL encrypted · Demo only — no real charges</p>
+    </div>
+
+    <!-- Processing -->
+    <div id="payment-processing" style="display:none;text-align:center;padding:40px 20px">
+      <div class="spinner" style="margin:0 auto 16px;width:48px;height:48px;border-width:4px"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px">PROCESSING PAYMENT…</div>
+      <div style="color:var(--gray);font-size:0.82rem;margin-top:8px">Please do not close this window</div>
+    </div>
+
+    <!-- Success -->
+    <div id="payment-success" style="display:none;text-align:center;padding:20px 0">
+      <div style="font-size:3.5rem;margin-bottom:16px">🎉</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--orange)">PAYMENT SUCCESSFUL!</h2>
+      <p style="color:var(--gray);font-size:0.85rem;margin-top:8px" id="payment-success-msg"></p>
+      <button class="modal-confirm" style="margin-top:24px;width:100%" onclick="closePaymentModal()">VIEW MY TRIPS →</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

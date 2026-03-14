@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — ArmAvia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo"><a href="../index.html" style="text-decoration:none;color:inherit">ARM<span>AVIA</span></a></div>
+  <ul>
+    <li><a href="../index.html">Flights</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+    <li><a href="my-trips.html">My Trips</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="checkin.html" style="color:var(--orange);font-weight:700">Check-In ✈</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:0.75rem;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase" id="admin-badge" style="display:none">⚙ Admin</span>
+    <button class="nav-btn-outline" id="admin-logout-btn" style="display:none" onclick="adminLogout()">Log Out</button>
+  </div>
+</nav>
+
+<!-- ADMIN LOGIN -->
+<div id="admin-login-section">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-tag">🔐 Restricted</div>
+      <h1 class="page-title">ADMIN <span>PANEL</span></h1>
+      <p class="page-subtitle">Authorized personnel only.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="admin-login-wrap">
+      <div class="admin-login-card">
+        <h2>ADMIN <span>LOGIN</span></h2>
+        <p>Enter your admin credentials to continue.</p>
+        <div class="auth-error" id="admin-login-error" style="display:none;margin-bottom:14px"></div>
+        <div class="auth-field" style="text-align:left">
+          <label>Username</label>
+          <input type="text" id="admin-user" placeholder="admin" style="width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:white;font-family:'Sora',sans-serif;font-size:0.9rem;outline:none" />
+        </div>
+        <div class="auth-field" style="text-align:left;margin-top:12px">
+          <label>Password</label>
+          <input type="password" id="admin-pass" placeholder="••••••••" style="width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:white;font-family:'Sora',sans-serif;font-size:0.9rem;outline:none" onkeydown="if(event.key==='Enter')doAdminLogin()" />
+        </div>
+        <button class="auth-submit" style="margin-top:16px" onclick="doAdminLogin()">LOG IN</button>
+        <p style="font-size:0.72rem;color:var(--gray);margin-top:16px">Default: admin / armavia2026</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin-dashboard" style="display:none">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-tag">⚙ Admin Panel</div>
+      <h1 class="page-title">DASHBOARD <span>OVERVIEW</span></h1>
+      <p class="page-subtitle">Manage bookings, users and monitor ArmAvia operations.</p>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- Stats -->
+    <div class="admin-grid" id="stats-grid">
+      <div class="stat-card"><div class="stat-icon">🎫</div><div class="stat-value" id="s-total">…</div><div class="stat-label">Total Bookings</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="s-confirmed">…</div><div class="stat-label">Confirmed</div></div>
+      <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-value" id="s-users">…</div><div class="stat-label">Registered Users</div></div>
+      <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-value" id="s-today">…</div><div class="stat-label">Booked Today</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="tab active" onclick="showTab('bookings', this)">All Bookings</button>
+      <button class="tab" onclick="showTab('users', this)">Users</button>
+    </div>
+
+    <!-- Bookings Table -->
+    <div id="tab-bookings">
+      <div class="admin-section-title">ALL <span>BOOKINGS</span></div>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Passenger</th>
+              <th>Flight</th>
+              <th>Route</th>
+              <th>Date</th>
+              <th>Seat</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Booked At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <tr><td colspan="10" style="text-align:center;color:var(--gray);padding:30px"><div class="spinner" style="margin:0 auto 8px"></div>Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div id="tab-users" style="display:none">
+      <div class="admin-section-title">REGISTERED <span>USERS</span></div>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Bookings</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="5" style="text-align:center;color:var(--gray);padding:30px"><div class="spinner" style="margin:0 auto 8px"></div>Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">ARM<span>AVIA</span></div>
+  <p>© 2026 ArmAvia Domestic Airlines · Yerevan, Armenia</p>
+  <p style="color:var(--gray);font-size:0.75rem;">Admin Panel</p>
+</footer>
+
+<script>
+  const API = '../api';
+  let adminToken = sessionStorage.getItem('armavia_admin_token');
+
+  if (adminToken) showDashboard();
+
+  async function doAdminLogin() {
+    const user = document.getElementById('admin-user').value.trim();
+    const pass = document.getElementById('admin-pass').value;
+    const errEl = document.getElementById('admin-login-error');
+    const btn = document.querySelector('#admin-login-section .auth-submit');
+
+    if (!user || !pass) { errEl.textContent='Enter username and password.'; errEl.style.display='block'; return; }
+    btn.textContent = 'LOGGING IN…'; btn.disabled = true;
+
+    try {
+      const res  = await fetch(`${API}/admin.php?action=login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: user, password: pass })
+      });
+      const data = await res.json();
+      btn.textContent = 'LOG IN'; btn.disabled = false;
+      if (data.error) { errEl.textContent = data.error; errEl.style.display='block'; return; }
+      adminToken = data.token;
+      sessionStorage.setItem('armavia_admin_token', adminToken);
+      errEl.style.display = 'none';
+      showDashboard();
+    } catch(e) {
+      btn.textContent = 'LOG IN'; btn.disabled = false;
+      errEl.textContent = 'Could not connect. Make sure XAMPP is running.';
+      errEl.style.display = 'block';
+    }
+  }
+
+  function showDashboard() {
+    document.getElementById('admin-login-section').style.display = 'none';
+    document.getElementById('admin-dashboard').style.display = 'block';
+    document.getElementById('admin-badge').style.display = 'inline';
+    document.getElementById('admin-logout-btn').style.display = 'inline-block';
+    loadStats();
+    loadBookings();
+  }
+
+  function adminLogout() {
+    sessionStorage.removeItem('armavia_admin_token');
+    adminToken = null;
+    document.getElementById('admin-login-section').style.display = 'block';
+    document.getElementById('admin-dashboard').style.display = 'none';
+    document.getElementById('admin-badge').style.display = 'none';
+    document.getElementById('admin-logout-btn').style.display = 'none';
+  }
+
+  async function adminGet(action) {
+    const res = await fetch(`${API}/admin.php?action=${action}`, {
+      headers: { 'Authorization': `Bearer ${adminToken}` }
+    });
+    return res.json();
+  }
+
+  async function loadStats() {
+    const data = await adminGet('stats');
+    if (data.error) return;
+    document.getElementById('s-total').textContent     = data.total_bookings;
+    document.getElementById('s-confirmed').textContent = data.confirmed;
+    document.getElementById('s-users').textContent     = data.total_users;
+    document.getElementById('s-today').textContent     = data.today_bookings;
+  }
+
+  async function loadBookings() {
+    const data = await adminGet('bookings');
+    const tbody = document.getElementById('bookings-tbody');
+    if (data.error || !data.bookings) {
+      tbody.innerHTML = `<tr><td colspan="10" style="color:var(--gray);text-align:center;padding:20px">${data.error || 'No bookings.'}</td></tr>`;
+      return;
+    }
+    if (!data.bookings.length) {
+      tbody.innerHTML = '<tr><td colspan="10" style="color:var(--gray);text-align:center;padding:20px">No bookings yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = data.bookings.map(b => `
+      <tr>
+        <td style="color:var(--gray)">#${b.id}</td>
+        <td>
+          <div style="font-weight:600">${b.passenger_name}</div>
+          <div style="font-size:0.72rem;color:var(--gray)">${b.passenger_email}</div>
+        </td>
+        <td><span class="flight-badge">${b.flight_num}</span></td>
+        <td><strong>${b.from_city}</strong> → <strong>${b.to_city}</strong></td>
+        <td>${b.dep_date} <span style="color:var(--gray)">${b.dep_time}</span></td>
+        <td style="color:var(--orange);font-weight:700">${b.seat}</td>
+        <td style="color:var(--orange)">${b.price}</td>
+        <td><span class="trip-badge badge-${b.status}">${b.status}</span></td>
+        <td style="color:var(--gray);font-size:0.75rem">${b.booked_at.slice(0,16)}</td>
+        <td>${b.status === 'confirmed' ? `<button class="cancel-btn" onclick="adminCancel(${b.id}, this)">Cancel</button>` : '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  async function loadUsers() {
+    const data = await adminGet('users');
+    const tbody = document.getElementById('users-tbody');
+    if (data.error || !data.users) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--gray);text-align:center;padding:20px">${data.error || 'No users.'}</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = data.users.map(u => `
+      <tr>
+        <td style="color:var(--gray)">#${u.id}</td>
+        <td><strong>${u.first_name} ${u.last_name}</strong></td>
+        <td style="color:var(--gray)">${u.email}</td>
+        <td><span style="color:var(--orange);font-weight:700">${u.booking_count}</span></td>
+        <td style="color:var(--gray);font-size:0.75rem">${u.created_at.slice(0,10)}</td>
+      </tr>
+    `).join('');
+  }
+
+  async function adminCancel(id, btn) {
+    if (!confirm(`Cancel booking #${id}?`)) return;
+    btn.textContent = '…'; btn.disabled = true;
+    const res  = await fetch(`${API}/admin.php?action=cancel_booking`, {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'Authorization': `Bearer ${adminToken}` },
+      body: JSON.stringify({ booking_id: id })
+    });
+    const data = await res.json();
+    if (data.error) { alert(data.error); btn.textContent='Cancel'; btn.disabled=false; return; }
+    loadBookings();
+    loadStats();
+  }
+
+  function showTab(tab, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-bookings').style.display = tab === 'bookings' ? 'block' : 'none';
+    document.getElementById('tab-users').style.display    = tab === 'users' ? 'block' : 'none';
+    if (tab === 'users') loadUsers();
+  }
+</script>
+</body>
+</html>
