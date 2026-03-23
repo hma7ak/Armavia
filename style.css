@@ -1929,3 +1929,29 @@ nav ul a.active { color: var(--orange) !important; }
   .bic-right { text-align: center; }
   .bp-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── FAQ (contact page) ─────────────────────── */
+.faq-item { border-bottom: 1px solid rgba(255,255,255,0.07); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q {
+  padding: 14px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--orange); }
+.faq-chevron { color: var(--orange); font-size: 0.8rem; transition: transform 0.2s; }
+.faq-a {
+  font-size: 0.82rem;
+  color: var(--gray);
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 14px; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); }

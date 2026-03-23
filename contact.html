@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Support — ArmAvia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit">ARM<span>AVIA</span></a></div>
+  <ul>
+    <li><a href="index.html">Flights</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+    <li><a href="my-trips.html">My Trips</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth">
+    <button class="nav-btn-outline" onclick="openAuth()">Log In</button>
+    <button class="nav-btn" onclick="openAuth()">Sign Up</button>
+  </div>
+  <div class="nav-user" id="nav-user">
+    <div class="nav-avatar" id="nav-avatar">A</div>
+    <span class="nav-username" id="nav-username">User</span>
+    <button class="nav-signout" onclick="signOut()">Sign out</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-tag">💬 Support</div>
+    <h1 class="page-title">CONTACT <span>&</span> SUPPORT</h1>
+    <p class="page-subtitle">We're here to help. Reach us anytime — our team is available 7 days a week.</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="contact-grid">
+
+    <!-- Contact Form -->
+    <div class="contact-form-card">
+      <div id="contact-form-wrap">
+        <div class="card-title">SEND A <span>MESSAGE</span></div>
+        <div class="card-sub">Fill out the form and we'll get back to you within 24 hours.</div>
+
+        <div class="auth-error" id="form-error" style="display:none"></div>
+
+        <div class="auth-field">
+          <label>Full Name</label>
+          <input type="text" id="c-name" placeholder="Ani Petrosyan" />
+        </div>
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="c-email" placeholder="your@email.com" />
+        </div>
+        <div class="auth-field">
+          <label>Subject</label>
+          <select class="contact-select" id="c-subject">
+            <option value="">Select a topic</option>
+            <option>Booking & Reservations</option>
+            <option>Cancellation & Refund</option>
+            <option>Baggage</option>
+            <option>Check-in & Boarding</option>
+            <option>Lost & Found</option>
+            <option>Special Assistance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="auth-field">
+          <label>Message</label>
+          <textarea class="contact-textarea" id="c-message" placeholder="Describe your issue or question…"></textarea>
+        </div>
+        <button class="auth-submit" onclick="sendMessage()">SEND MESSAGE</button>
+      </div>
+
+      <div class="msg-sent" id="msg-sent">
+        <div class="success-icon">✉️</div>
+        <h3>MESSAGE SENT!</h3>
+        <p>Thank you for reaching out.<br>We'll reply to your email within 24 hours.</p>
+        <button class="auth-submit" style="margin-top:20px" onclick="resetForm()">SEND ANOTHER</button>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <div class="contact-info-card" style="margin-bottom:20px">
+        <div class="card-title">GET IN <span>TOUCH</span></div>
+        <div class="card-sub">Multiple ways to reach our support team.</div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+374 10 123 456</div>
+            <div style="font-size:0.75rem;color:var(--gray);margin-top:3px">Mon–Sun, 08:00–20:00 AMT</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">support@armavia.am</div>
+            <div style="font-size:0.75rem;color:var(--gray);margin-top:3px">Response within 24 hours</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Head Office</div>
+            <div class="contact-value">Zvartnots International Airport</div>
+            <div style="font-size:0.75rem;color:var(--gray);margin-top:3px">Yerevan, Armenia 0042</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Ticket Office Hours</div>
+            <div class="contact-value">Daily 06:00 – 22:00</div>
+            <div style="font-size:0.75rem;color:var(--gray);margin-top:3px">Including public holidays</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="contact-info-card">
+        <div class="card-title">QUICK <span>FAQ</span></div>
+        <div class="card-sub">Answers to common questions.</div>
+        <div id="faq-list"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="auth-modal">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="atab-login" onclick="switchAuthTab('login')">Log In</button>
+      <button class="auth-tab" id="atab-register" onclick="switchAuthTab('register')">Sign Up</button>
+    </div>
+    <div class="auth-panel show" id="panel-login">
+      <div class="auth-title">WELCOME <span>BACK</span></div>
+      <div class="auth-sub">Log in to manage your bookings.</div>
+      <div class="auth-error" id="login-error"></div>
+      <div class="auth-field"><label>Email</label><input type="email" id="login-email" placeholder="your@email.com"/></div>
+      <div class="auth-field"><label>Password</label><div class="pw-toggle"><input type="password" id="login-pw" placeholder="••••••••"/><button class="pw-eye" onclick="togglePw('login-pw',this)">👁</button></div></div>
+      <button class="auth-submit" onclick="doLogin()">LOG IN</button>
+      <div class="auth-switch">No account? <a onclick="switchAuthTab('register')">Sign up</a></div>
+    </div>
+    <div class="auth-panel" id="panel-register">
+      <div class="auth-success-wrap" id="reg-success"><div class="success-icon">✅</div><h3>ACCOUNT CREATED!</h3><p>You are now logged in.</p></div>
+      <div id="reg-form">
+        <div class="auth-title">CREATE <span>ACCOUNT</span></div>
+        <div class="auth-sub">Join ArmAvia for free.</div>
+        <div class="auth-error" id="reg-error"></div>
+        <div class="auth-field-row">
+          <div class="auth-field"><label>First Name</label><input type="text" id="reg-fname" placeholder="Ani"/></div>
+          <div class="auth-field"><label>Last Name</label><input type="text" id="reg-lname" placeholder="Petrosyan"/></div>
+        </div>
+        <div class="auth-field"><label>Email</label><input type="email" id="reg-email" placeholder="your@email.com"/></div>
+        <div class="auth-field"><label>Password</label><div class="pw-toggle"><input type="password" id="reg-pw" placeholder="Min. 6 chars"/><button class="pw-eye" onclick="togglePw('reg-pw',this)">👁</button></div></div>
+        <div class="auth-field"><label>Confirm Password</label><div class="pw-toggle"><input type="password" id="reg-pw2" placeholder="Repeat"/><button class="pw-eye" onclick="togglePw('reg-pw2',this)">👁</button></div></div>
+        <button class="auth-submit" onclick="doRegister()">CREATE ACCOUNT</button>
+        <div class="auth-switch">Have account? <a onclick="switchAuthTab('login')">Log in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">ARM<span>AVIA</span></div>
+  <p>© 2026 ArmAvia Domestic Airlines · Yerevan, Armenia</p>
+  <p style="color:var(--gray);font-size:0.75rem;">Demo website</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

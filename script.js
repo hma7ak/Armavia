@@ -580,3 +580,614 @@
   document.getElementById('auth-modal').addEventListener('click', function(e) {
     if (e.target === this) closeAuth();
   });
+
+// ═══════════════════════════════════════════
+// SCHEDULE PAGE
+// ═══════════════════════════════════════════
+if (document.getElementById('schedule-body')) {
+  const dayLabels = ['M','T','W','T','F','S','S'];
+
+  const schedules = [
+    // Gyumri
+    { num:'A9-101', from:'EVN', to:'LWN', dep:'07:30', arr:'08:15', dur:'45 min', days:[1,1,1,1,1,1,1], price:'AMD 8,500' },
+    { num:'A9-103', from:'EVN', to:'LWN', dep:'12:00', arr:'12:45', dur:'45 min', days:[1,1,1,1,1,0,0], price:'AMD 9,200' },
+    { num:'A9-105', from:'EVN', to:'LWN', dep:'18:30', arr:'19:15', dur:'45 min', days:[1,1,1,1,1,1,1], price:'AMD 7,800' },
+    { num:'A9-102', from:'LWN', to:'EVN', dep:'09:00', arr:'09:45', dur:'45 min', days:[1,1,1,1,1,1,1], price:'AMD 8,500' },
+    { num:'A9-104', from:'LWN', to:'EVN', dep:'14:00', arr:'14:45', dur:'45 min', days:[1,1,1,1,1,0,0], price:'AMD 9,000' },
+    // Kapan
+    { num:'A9-201', from:'EVN', to:'KAP', dep:'08:00', arr:'08:55', dur:'55 min', days:[1,0,1,0,1,1,0], price:'AMD 11,200' },
+    { num:'A9-203', from:'EVN', to:'KAP', dep:'15:30', arr:'16:25', dur:'55 min', days:[0,1,0,1,0,0,1], price:'AMD 12,000' },
+    { num:'A9-202', from:'KAP', to:'EVN', dep:'10:00', arr:'10:55', dur:'55 min', days:[1,0,1,0,1,1,0], price:'AMD 11,200' },
+    // Vanadzor
+    { num:'A9-301', from:'EVN', to:'VAG', dep:'09:30', arr:'10:10', dur:'40 min', days:[1,0,1,0,1,0,0], price:'AMD 7,800' },
+    { num:'A9-302', from:'VAG', to:'EVN', dep:'11:30', arr:'12:10', dur:'40 min', days:[1,0,1,0,1,0,0], price:'AMD 7,800' },
+    // Sisian
+    { num:'A9-401', from:'EVN', to:'SIS', dep:'10:00', arr:'11:05', dur:'65 min', days:[0,1,0,0,1,0,0], price:'AMD 13,500' },
+    { num:'A9-402', from:'SIS', to:'EVN', dep:'12:30', arr:'13:35', dur:'65 min', days:[0,1,0,0,1,0,0], price:'AMD 13,500' },
+    // Stepanavan
+    { num:'A9-501', from:'EVN', to:'STV', dep:'08:30', arr:'09:10', dur:'40 min', days:[1,1,1,1,1,1,0], price:'AMD 7,200' },
+    { num:'A9-503', from:'EVN', to:'STV', dep:'16:00', arr:'16:40', dur:'40 min', days:[1,1,1,1,1,0,0], price:'AMD 7,200' },
+    { num:'A9-502', from:'STV', to:'EVN', dep:'10:00', arr:'10:40', dur:'40 min', days:[1,1,1,1,1,1,0], price:'AMD 7,200' },
+    { num:'A9-504', from:'STV', to:'EVN', dep:'17:30', arr:'18:10', dur:'40 min', days:[1,1,1,1,1,0,0], price:'AMD 7,200' },
+    // Berd
+    { num:'A9-601', from:'EVN', to:'BRD', dep:'09:00', arr:'10:00', dur:'60 min', days:[1,0,1,0,1,1,0], price:'AMD 9,800' },
+    { num:'A9-603', from:'EVN', to:'BRD', dep:'15:00', arr:'16:00', dur:'60 min', days:[0,1,0,1,0,0,1], price:'AMD 9,800' },
+    { num:'A9-602', from:'BRD', to:'EVN', dep:'11:00', arr:'12:00', dur:'60 min', days:[1,0,1,0,1,1,0], price:'AMD 9,800' },
+    // Gavar
+    { num:'A9-701', from:'EVN', to:'GVR', dep:'08:00', arr:'08:50', dur:'50 min', days:[1,0,1,1,1,1,0], price:'AMD 8,900' },
+    { num:'A9-703', from:'EVN', to:'GVR', dep:'14:30', arr:'15:20', dur:'50 min', days:[1,0,1,1,0,0,1], price:'AMD 9,500' },
+    { num:'A9-702', from:'GVR', to:'EVN', dep:'10:00', arr:'10:50', dur:'50 min', days:[1,0,1,1,1,1,0], price:'AMD 8,900' },
+    { num:'A9-704', from:'GVR', to:'EVN', dep:'16:30', arr:'17:20', dur:'50 min', days:[1,0,1,1,0,0,1], price:'AMD 8,900' },
+    // Vardenis
+    { num:'A9-801', from:'EVN', to:'VRD', dep:'09:30', arr:'10:30', dur:'60 min', days:[0,1,0,1,0,1,0], price:'AMD 10,500' },
+    { num:'A9-803', from:'EVN', to:'VRD', dep:'15:30', arr:'16:30', dur:'60 min', days:[1,0,0,0,1,0,0], price:'AMD 11,000' },
+    { num:'A9-802', from:'VRD', to:'EVN', dep:'11:30', arr:'12:30', dur:'60 min', days:[0,1,0,1,0,1,0], price:'AMD 10,500' },
+    // Jermuk
+    { num:'A9-901', from:'EVN', to:'JRM', dep:'08:45', arr:'09:45', dur:'60 min', days:[1,0,1,0,1,1,0], price:'AMD 10,200' },
+    { num:'A9-903', from:'EVN', to:'JRM', dep:'14:00', arr:'15:00', dur:'60 min', days:[0,1,0,1,0,0,1], price:'AMD 10,200' },
+    { num:'A9-902', from:'JRM', to:'EVN', dep:'10:30', arr:'11:30', dur:'60 min', days:[1,0,1,0,1,1,0], price:'AMD 10,200' },
+    { num:'A9-904', from:'JRM', to:'EVN', dep:'16:00', arr:'17:00', dur:'60 min', days:[0,1,0,1,0,0,1], price:'AMD 10,200' },
+    // Meghri
+    { num:'A9-A01', from:'EVN', to:'MGR', dep:'07:00', arr:'08:15', dur:'75 min', days:[1,0,1,0,0,1,0], price:'AMD 14,500' },
+    { num:'A9-A03', from:'EVN', to:'MGR', dep:'14:00', arr:'15:15', dur:'75 min', days:[0,0,0,1,0,0,1], price:'AMD 15,000' },
+    { num:'A9-A02', from:'MGR', to:'EVN', dep:'09:30', arr:'10:45', dur:'75 min', days:[1,0,1,0,0,1,0], price:'AMD 14,500' },
+  ];
+
+  function renderTable() {
+    const ff = document.getElementById('filter-from').value;
+    const ft = document.getElementById('filter-to').value;
+    const filtered = schedules.filter(s => (!ff || s.from === ff) && (!ft || s.to === ft));
+    const tbody = document.getElementById('schedule-body');
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--gray);padding:30px">No flights found for this route.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = filtered.map(s => `
+      <tr>
+        <td class="col-flight"><span class="flight-badge">${s.num}</span></td>
+        <td class="col-route"><strong>${s.from}</strong> <span style="color:var(--gray);font-size:0.75rem">${cityNames[s.from]}</span></td>
+        <td class="col-route"><strong>${s.to}</strong> <span style="color:var(--gray);font-size:0.75rem">${cityNames[s.to]}</span></td>
+        <td class="col-time"><strong>${s.dep}</strong></td>
+        <td class="col-time"><strong>${s.arr}</strong></td>
+        <td class="col-dur" style="color:var(--gray)">${s.dur}</td>
+        <td class="col-days">${s.days.map((d,i) => `<span class="day-badge${d?'':' off'}">${dayLabels[i]}</span>`).join('')}</td>
+        <td class="col-price" style="color:var(--orange);font-weight:700">${s.price}</td>
+        <td class="col-book"><a href="index.html" class="book-sm">Book</a></td>
+      </tr>
+    `).join('');
+  }
+
+  function resetFilters() {
+    document.getElementById('filter-from').value = '';
+    document.getElementById('filter-to').value = '';
+    renderTable();
+  }
+
+  renderTable();
+}
+
+// ═══════════════════════════════════════════
+// CONTACT PAGE
+// ═══════════════════════════════════════════
+if (document.getElementById('faq-list')) {
+  const faqs = [
+    { q: 'How do I cancel my booking?', a: 'Log in to your account, go to My Trips, and click "Cancel Booking" next to the relevant flight. Cancellations made 24+ hours before departure are eligible for a full refund.' },
+    { q: 'What is the baggage allowance?', a: 'Domestic flights allow 1 carry-on bag (up to 7kg) and 1 checked bag (up to 20kg) included in the ticket price. Additional bags can be purchased at check-in.' },
+    { q: 'Can I change my seat after booking?', a: 'Seat changes can be made up to 2 hours before departure via our customer support line or at the airport ticket counter.' },
+    { q: 'How early should I arrive at the airport?', a: 'We recommend arriving at least 60 minutes before domestic departures. Check-in closes 30 minutes before departure.' },
+    { q: 'Is there a meal service on board?', a: 'Light refreshments are provided on flights over 45 minutes. Water and snacks are complimentary on all ArmAvia domestic flights.' },
+  ];
+
+  const faqList = document.getElementById('faq-list');
+  faqList.innerHTML = faqs.map((f, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})">${f.q}<span class="faq-chevron">▼</span></div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+
+  function toggleFaq(i) {
+    const item = document.getElementById('faq-'+i);
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  function sendMessage() {
+    const name    = document.getElementById('c-name').value.trim();
+    const email   = document.getElementById('c-email').value.trim();
+    const subject = document.getElementById('c-subject').value;
+    const message = document.getElementById('c-message').value.trim();
+    const errEl   = document.getElementById('form-error');
+    if (!name || !email || !subject || !message) {
+      errEl.textContent = 'Please fill in all fields.'; errEl.style.display = 'block'; return;
+    }
+    if (!email.includes('@')) {
+      errEl.textContent = 'Please enter a valid email.'; errEl.style.display = 'block'; return;
+    }
+    errEl.style.display = 'none';
+    document.getElementById('contact-form-wrap').style.display = 'none';
+    document.getElementById('msg-sent').classList.add('show');
+  }
+
+  function resetForm() {
+    ['c-name','c-email','c-message'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('c-subject').value = '';
+    document.getElementById('contact-form-wrap').style.display = 'block';
+    document.getElementById('msg-sent').classList.remove('show');
+  }
+}
+
+// ═══════════════════════════════════════════
+// MY TRIPS PAGE
+// ═══════════════════════════════════════════
+if (document.getElementById('trips-list')) {
+  let allTrips = [];
+
+  (function initTrips() {
+    const saved = localStorage.getItem('armavia_user');
+    if (authToken && saved) {
+      try {
+        const u = JSON.parse(saved);
+        loginSuccess(u, false);
+        loadTrips();
+      } catch(e) { showNotLoggedIn(); }
+    } else {
+      showNotLoggedIn();
+    }
+  })();
+
+  function showNotLoggedIn() {
+    document.getElementById('not-logged-in').style.display = 'block';
+    document.getElementById('trips-loading').style.display = 'none';
+    document.getElementById('trips-content').style.display = 'none';
+  }
+
+  async function loadTrips() {
+    document.getElementById('not-logged-in').style.display = 'none';
+    document.getElementById('trips-loading').style.display = 'block';
+    document.getElementById('trips-content').style.display = 'none';
+    try {
+      const res = await fetch(`${API}/bookings.php?action=list`, {
+        headers: { 'Authorization': `Bearer ${authToken}` }
+      });
+      const data = await res.json();
+      allTrips = data.bookings || [];
+      renderTrips(allTrips);
+    } catch(e) {
+      document.getElementById('trips-loading').innerHTML = '<p style="color:var(--gray);text-align:center;padding:40px">Could not load trips. Make sure XAMPP is running.</p>';
+    }
+  }
+
+  function renderTrips(trips) {
+    document.getElementById('trips-loading').style.display = 'none';
+    document.getElementById('trips-content').style.display = 'block';
+    const list = document.getElementById('trips-list');
+    if (!trips.length) {
+      list.innerHTML = `<div class="trips-empty">
+        <div class="empty-icon">🎫</div>
+        <h3>NO TRIPS YET</h3>
+        <p style="margin-bottom:20px">You haven't booked any flights yet.</p>
+        <a href="index.html" class="nav-btn" style="text-decoration:none;display:inline-block;padding:10px 24px">Book a Flight</a>
+      </div>`;
+      return;
+    }
+    list.innerHTML = trips.map((t, i) => `
+      <div class="trip-card ${t.status}" style="animation-delay:${i*0.07}s" id="trip-${t.id}">
+        <div>
+          <div class="trip-route">${t.from_city} <span class="trip-arrow">→</span> ${t.to_city}</div>
+          <div style="font-size:0.8rem;color:var(--gray);margin:4px 0 8px">${cityNames[t.from_city]||t.from_city} → ${cityNames[t.to_city]||t.to_city}</div>
+          <div class="trip-meta">
+            <span>✈ <strong>${t.flight_num}</strong></span>
+            <span>📅 <strong>${t.dep_date}</strong></span>
+            <span>🕐 <strong>${t.dep_time}</strong></span>
+            ${t.checked_in_seat ? `<span>💺 <strong>Seat ${t.checked_in_seat}</strong></span>` : `<span style="color:var(--gray);font-size:0.8rem">💺 Seat — select at check-in</span>`}
+            <span>👤 <strong>${t.passenger_name}</strong></span>
+          </div>
+          <div style="margin-top:10px">
+            <span class="trip-badge badge-${t.status}">${t.status}</span>
+            <span style="font-size:0.7rem;color:var(--gray);margin-left:10px">Booking #${t.id}</span>
+          </div>
+        </div>
+        <div class="trip-actions">
+          <div class="trip-price">${t.price}</div>
+          ${t.status === 'confirmed' ? `<button class="cancel-btn" onclick="cancelTrip(${t.id})">Cancel Booking</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterTrips(status, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = status === 'all' ? allTrips : allTrips.filter(t => t.status === status);
+    renderTrips(filtered);
+  }
+
+  async function cancelTrip(id) {
+    if (!confirm('Are you sure you want to cancel this booking?')) return;
+    const res = await fetch(`${API}/bookings.php?action=cancel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify({ booking_id: id })
+    });
+    const data = await res.json();
+    if (data.error) { alert(data.error); return; }
+    const trip = allTrips.find(t => t.id == id);
+    if (trip) trip.status = 'cancelled';
+    renderTrips(allTrips);
+  }
+}
+
+// ═══════════════════════════════════════════
+// CHECK-IN PAGE
+// ═══════════════════════════════════════════
+if (document.getElementById('step1-section')) {
+  const seatTypesMap = {
+    'L-410':   {A:'Window',B:'Aisle',C:'Window'},
+    'BE1900':  {A:'Window',B:'Middle',C:'Window'},
+    'SAAB340': {A:'Window',C:'Aisle',D:'Window'},
+  };
+
+  let ciBooking = null;
+  let ciSeat    = null;
+
+  function setStep(n) {
+    for (let i = 1; i <= 4; i++) {
+      const el = document.getElementById('cs' + i);
+      el.classList.remove('active','done');
+      if (i < n)      el.classList.add('done');
+      else if (i===n) el.classList.add('active');
+    }
+    ['step1-section','step2-section','step3-section','step4-section'].forEach((id,idx) => {
+      document.getElementById(id).style.display = (idx+1 === n) ? 'block' : 'none';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function findBooking() {
+    const num  = document.getElementById('booking-num').value.trim();
+    const last = document.getElementById('lookup-lastname').value.trim().toLowerCase();
+    const errEl = document.getElementById('lookup-error');
+    const btn   = document.getElementById('lookup-btn');
+    if (!num || !last) { errEl.textContent = 'Please enter your booking number and last name.'; errEl.style.display = 'block'; return; }
+    btn.textContent = 'SEARCHING…'; btn.disabled = true;
+    errEl.style.display = 'none';
+    try {
+      const res  = await fetch(`${API}/bookings.php?action=lookup&id=${encodeURIComponent(num)}&last=${encodeURIComponent(last)}`);
+      const data = await res.json();
+      btn.textContent = 'FIND BOOKING'; btn.disabled = false;
+      if (data.error) { errEl.textContent = data.error; errEl.style.display = 'block'; return; }
+      loadBookingStep2(data.booking);
+    } catch(e) {
+      btn.textContent = 'FIND BOOKING'; btn.disabled = false;
+      errEl.textContent = 'Could not connect to server. Make sure XAMPP is running.';
+      errEl.style.display = 'block';
+    }
+  }
+
+  function loadBookingStep2(b) {
+    ciBooking = b; ciSeat = null;
+    document.getElementById('ci-from').textContent      = b.from_city;
+    document.getElementById('ci-fromname').textContent  = cityNames[b.from_city] || b.from_city;
+    document.getElementById('ci-to').textContent        = b.to_city;
+    document.getElementById('ci-toname').textContent    = cityNames[b.to_city] || b.to_city;
+    document.getElementById('ci-flight').textContent    = b.flight_num;
+    document.getElementById('ci-bookingid').textContent = '#' + b.id;
+    document.getElementById('ci-passenger').textContent = b.passenger_name;
+    document.getElementById('ci-date').textContent      = b.dep_date;
+    document.getElementById('ci-time').textContent      = b.dep_time;
+    document.getElementById('ci-status').textContent    = b.status;
+    document.getElementById('ci-status').className      = 'trip-badge badge-' + b.status;
+    buildCheckinCabin(b.flight_num, b.checked_in_seat || b.seat);
+    setStep(2);
+  }
+
+  function buildCheckinCabin(flightNum, currentSeat) {
+    const acType     = getAircraftType(flightNum);
+    const ac         = aircraftTypes[acType];
+    const takenSeats = getCheckinTakenSeats(flightNum, ac);
+    const container  = document.getElementById('ci-cabin-rows');
+    container.innerHTML = '';
+    ciSeat = null;
+    updateCiSummary();
+
+    for (let row = 1; row <= ac.rows; row++) {
+      const isExit = ac.exitRows.includes(row);
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'seat-row';
+      const rn = document.createElement('div'); rn.className = 'row-num'; rn.textContent = row;
+      rowDiv.appendChild(rn);
+
+      if (acType === 'L-410') {
+        const lg = document.createElement('div'); lg.className = 'seat-group';
+        ['A','B'].forEach(c => lg.appendChild(makeCiSeat(row, c, takenSeats, isExit, currentSeat)));
+        rowDiv.appendChild(lg);
+        const a = document.createElement('div'); a.className = isExit ? 'exit-label' : 'aisle';
+        if (isExit) a.textContent = 'EXIT';
+        rowDiv.appendChild(a);
+        const rg = document.createElement('div'); rg.className = 'seat-group';
+        rg.appendChild(makeCiSeat(row, 'C', takenSeats, isExit, currentSeat));
+        rowDiv.appendChild(rg);
+      } else if (acType === 'BE1900') {
+        const lg = document.createElement('div'); lg.className = 'seat-group';
+        lg.appendChild(makeCiSeat(row, 'A', takenSeats, isExit, currentSeat));
+        rowDiv.appendChild(lg);
+        const a = document.createElement('div'); a.className = isExit ? 'exit-label' : 'aisle';
+        if (isExit) a.textContent = 'EXIT';
+        rowDiv.appendChild(a);
+        const rg = document.createElement('div'); rg.className = 'seat-group';
+        if (row === 9) rg.appendChild(makeCiSeat(row, 'B', takenSeats, false, currentSeat));
+        rg.appendChild(makeCiSeat(row, 'C', takenSeats, isExit, currentSeat));
+        rowDiv.appendChild(rg);
+      } else {
+        const lg = document.createElement('div'); lg.className = 'seat-group';
+        lg.appendChild(makeCiSeat(row, 'A', takenSeats, isExit, currentSeat));
+        rowDiv.appendChild(lg);
+        const a = document.createElement('div'); a.className = isExit ? 'exit-label' : 'aisle';
+        if (isExit) a.textContent = 'EXIT';
+        rowDiv.appendChild(a);
+        const rg = document.createElement('div'); rg.className = 'seat-group';
+        ['C','D'].forEach(c => rg.appendChild(makeCiSeat(row, c, takenSeats, isExit, currentSeat)));
+        rowDiv.appendChild(rg);
+      }
+
+      const rn2 = document.createElement('div'); rn2.className = 'row-num'; rn2.textContent = row;
+      rowDiv.appendChild(rn2);
+      container.appendChild(rowDiv);
+    }
+  }
+
+  function makeCiSeat(row, col, takenSeats, isExit, currentSeat) {
+    const id  = `${row}${col}`;
+    const btn = document.createElement('button');
+    const isCurrent = (id === currentSeat);
+    const isTaken   = takenSeats.has(id) && !isCurrent;
+    let cls = 'seat';
+    if (isTaken)   cls += ' taken';
+    if (isExit)    cls += ' exit-row-seat';
+    if (isCurrent) cls += ' seat-current';
+    btn.className = cls; btn.textContent = col; btn.dataset.seat = id;
+    if (isCurrent) { btn.style.background='rgba(0,150,255,0.25)'; btn.style.borderColor='rgba(0,150,255,0.6)'; btn.style.color='#5bc8ff'; }
+    if (!isTaken) { btn.onclick = () => selectCiSeat(id, btn); }
+    return btn;
+  }
+
+  function selectCiSeat(id, btn) {
+    document.querySelectorAll('#ci-cabin-rows .seat.selected').forEach(s => s.classList.remove('selected'));
+    ciSeat = id; btn.classList.add('selected'); updateCiSummary();
+  }
+
+  function updateCiSummary() {
+    const label = document.getElementById('ci-selected-label');
+    const sub   = document.getElementById('ci-selected-sub');
+    const btn   = document.getElementById('ci-continue-btn');
+    if (ciSeat) {
+      const col    = ciSeat.slice(-1); const row = ciSeat.slice(0,-1);
+      const acType = ciBooking ? getAircraftType(ciBooking.flight_num) : 'SAAB340';
+      const isExit = aircraftTypes[acType].exitRows.includes(parseInt(row));
+      label.textContent = `Seat ${ciSeat}`;
+      sub.textContent   = `Row ${row} · ${(seatTypesMap[acType]||{})[col] || 'Seat'}${isExit ? ' · Exit row' : ''}`;
+      btn.classList.add('active');
+    } else {
+      label.textContent = '—'; sub.textContent = 'No seat selected'; btn.classList.remove('active');
+    }
+  }
+
+  function getCheckinTakenSeats(flightNum, ac) {
+    const taken = new Set();
+    let seed = flightNum.split('').reduce((a,c) => a + c.charCodeAt(0), 0);
+    const allSeats = [];
+    for (let r = 1; r <= ac.rows; r++) {
+      ac.cols.forEach(c => allSeats.push(`${r}${c}`));
+      if (ac.extraRow9 && r === 9) allSeats.push(`9${ac.extraRow9}`);
+    }
+    const count = Math.floor(ac.seats * 0.3) + (seed % Math.floor(ac.seats * 0.25));
+    for (let i = 0; i < count; i++) {
+      seed = (seed * 1664525 + 1013904223) & 0xffffffff;
+      taken.add(allSeats[Math.abs(seed) % allSeats.length]);
+    }
+    return taken;
+  }
+
+  function goToConfirm() {
+    if (!ciSeat) return;
+    const col = ciSeat.slice(-1); const row = ciSeat.slice(0,-1);
+    const acType = getAircraftType(ciBooking.flight_num);
+    const isExit = aircraftTypes[acType].exitRows.includes(parseInt(row));
+    document.getElementById('conf-flight').textContent    = ciBooking.flight_num;
+    document.getElementById('conf-route').textContent     = `${ciBooking.from_city} → ${ciBooking.to_city}`;
+    document.getElementById('conf-date').textContent      = `${ciBooking.dep_date} · ${ciBooking.dep_time}`;
+    document.getElementById('conf-passenger').textContent = ciBooking.passenger_name;
+    document.getElementById('conf-seat').textContent      = ciSeat;
+    document.getElementById('conf-seattype').textContent  = `${(seatTypesMap[acType]||{})[col] || 'Seat'}${isExit ? ' · Exit row' : ''}`;
+    document.getElementById('confirm-error').style.display = 'none';
+    setStep(3);
+  }
+
+  function backToSeat() { setStep(2); }
+
+  async function doCheckin() {
+    const btn   = document.getElementById('checkin-btn');
+    const errEl = document.getElementById('confirm-error');
+    errEl.style.display = 'none';
+    btn.textContent = 'CHECKING IN…'; btn.disabled = true;
+    try {
+      const res  = await fetch(`${API}/bookings.php?action=checkin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {}) },
+        body: JSON.stringify({ booking_id: ciBooking.id, seat: ciSeat })
+      });
+      const data = await res.json();
+      btn.textContent = '✅ CONFIRM CHECK-IN'; btn.disabled = false;
+      if (data.error) { errEl.textContent = data.error; errEl.style.display = 'block'; return; }
+      showBoardingPass(data);
+    } catch(e) {
+      btn.textContent = '✅ CONFIRM CHECK-IN'; btn.disabled = false;
+      errEl.textContent = 'Could not connect to server.'; errEl.style.display = 'block';
+    }
+  }
+
+  function showBoardingPass(data) {
+    const b = ciBooking;
+    const col = ciSeat.slice(-1); const row = ciSeat.slice(0,-1);
+    const acType = getAircraftType(b.flight_num);
+    const ac     = aircraftTypes[acType];
+    const isExit = ac.exitRows.includes(parseInt(row));
+    document.getElementById('bp-from').textContent      = b.from_city;
+    document.getElementById('bp-fromname').textContent  = cityNames[b.from_city] || b.from_city;
+    document.getElementById('bp-to').textContent        = b.to_city;
+    document.getElementById('bp-toname').textContent    = cityNames[b.to_city] || b.to_city;
+    document.getElementById('bp-passenger').textContent = b.passenger_name.toUpperCase();
+    document.getElementById('bp-flight').textContent    = b.flight_num;
+    document.getElementById('bp-date').textContent      = b.dep_date;
+    document.getElementById('bp-time').textContent      = b.dep_time;
+    document.getElementById('bp-seat').textContent      = ciSeat;
+    document.getElementById('bp-seattype').textContent  = `${(seatTypesMap[acType]||{})[col] || 'Seat'}${isExit ? ' · Exit row' : ''}`;
+    document.getElementById('bp-ref').textContent       = '#' + b.id;
+    document.getElementById('bp-checkin-time').textContent = new Date().toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'});
+
+    const barcodeEl = document.getElementById('bp-barcode');
+    const barText   = `ARMAVIA${b.flight_num}${b.id}${ciSeat}`.replace(/-/g,'');
+    barcodeEl.innerHTML = '';
+    let seed = barText.split('').reduce((a,c) => a + c.charCodeAt(0), 42);
+    for (let i = 0; i < 60; i++) {
+      seed = (seed * 1664525 + 1013904223) & 0xffffffff;
+      const bar = document.createElement('div');
+      bar.className = 'bp-bar';
+      bar.style.height  = (20 + Math.abs(seed % 30)) + 'px';
+      bar.style.width   = (Math.abs(seed % 3) < 1 ? '4px' : '2px');
+      bar.style.opacity = 0.5 + (Math.abs(seed % 50) / 100);
+      barcodeEl.appendChild(bar);
+    }
+    document.getElementById('bp-barcode-text').textContent = barText;
+    setStep(4);
+  }
+}
+
+// ═══════════════════════════════════════════
+// ADMIN PAGE
+// ═══════════════════════════════════════════
+if (document.getElementById('admin-login-section')) {
+  let adminToken = sessionStorage.getItem('armavia_admin_token');
+
+  if (adminToken) showDashboard();
+
+  async function doAdminLogin() {
+    const user  = document.getElementById('admin-user').value.trim();
+    const pass  = document.getElementById('admin-pass').value;
+    const errEl = document.getElementById('admin-login-error');
+    const btn   = document.querySelector('#admin-login-section .auth-submit');
+    if (!user || !pass) { errEl.textContent='Enter username and password.'; errEl.style.display='block'; return; }
+    btn.textContent = 'LOGGING IN…'; btn.disabled = true;
+    try {
+      const res  = await fetch(`${API}/admin.php?action=login`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: user, password: pass })
+      });
+      const data = await res.json();
+      btn.textContent = 'LOG IN'; btn.disabled = false;
+      if (data.error) { errEl.textContent = data.error; errEl.style.display='block'; return; }
+      adminToken = data.token;
+      sessionStorage.setItem('armavia_admin_token', adminToken);
+      errEl.style.display = 'none';
+      showDashboard();
+    } catch(e) {
+      btn.textContent = 'LOG IN'; btn.disabled = false;
+      errEl.textContent = 'Could not connect. Make sure XAMPP is running.'; errEl.style.display = 'block';
+    }
+  }
+
+  function showDashboard() {
+    document.getElementById('admin-login-section').style.display = 'none';
+    document.getElementById('admin-dashboard').style.display = 'block';
+    document.getElementById('admin-badge').style.display = 'inline';
+    document.getElementById('admin-logout-btn').style.display = 'inline-block';
+    loadStats(); loadBookings();
+  }
+
+  function adminLogout() {
+    sessionStorage.removeItem('armavia_admin_token'); adminToken = null;
+    document.getElementById('admin-login-section').style.display = 'block';
+    document.getElementById('admin-dashboard').style.display = 'none';
+    document.getElementById('admin-badge').style.display = 'none';
+    document.getElementById('admin-logout-btn').style.display = 'none';
+  }
+
+  async function adminGet(action) {
+    const res = await fetch(`${API}/admin.php?action=${action}`, { headers: { 'Authorization': `Bearer ${adminToken}` } });
+    return res.json();
+  }
+
+  async function loadStats() {
+    const data = await adminGet('stats');
+    if (data.error) return;
+    document.getElementById('s-total').textContent     = data.total_bookings;
+    document.getElementById('s-confirmed').textContent = data.confirmed;
+    document.getElementById('s-users').textContent     = data.total_users;
+    document.getElementById('s-today').textContent     = data.today_bookings;
+  }
+
+  async function loadBookings() {
+    const data  = await adminGet('bookings');
+    const tbody = document.getElementById('bookings-tbody');
+    if (data.error || !data.bookings) {
+      tbody.innerHTML = `<tr><td colspan="10" style="color:var(--gray);text-align:center;padding:20px">${data.error || 'No bookings.'}</td></tr>`; return;
+    }
+    if (!data.bookings.length) {
+      tbody.innerHTML = '<tr><td colspan="10" style="color:var(--gray);text-align:center;padding:20px">No bookings yet.</td></tr>'; return;
+    }
+    tbody.innerHTML = data.bookings.map(b => `
+      <tr>
+        <td style="color:var(--gray)">#${b.id}</td>
+        <td><div style="font-weight:600">${b.passenger_name}</div><div style="font-size:0.72rem;color:var(--gray)">${b.passenger_email}</div></td>
+        <td><span class="flight-badge">${b.flight_num}</span></td>
+        <td><strong>${b.from_city}</strong> → <strong>${b.to_city}</strong></td>
+        <td>${b.dep_date} <span style="color:var(--gray)">${b.dep_time}</span></td>
+        <td style="color:var(--orange);font-weight:700">${b.seat}</td>
+        <td style="color:var(--orange)">${b.price}</td>
+        <td><span class="trip-badge badge-${b.status}">${b.status}</span></td>
+        <td style="color:var(--gray);font-size:0.75rem">${b.booked_at.slice(0,16)}</td>
+        <td>${b.status === 'confirmed' ? `<button class="cancel-btn" onclick="adminCancel(${b.id}, this)">Cancel</button>` : '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  async function loadUsers() {
+    const data  = await adminGet('users');
+    const tbody = document.getElementById('users-tbody');
+    if (data.error || !data.users) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--gray);text-align:center;padding:20px">${data.error || 'No users.'}</td></tr>`; return;
+    }
+    tbody.innerHTML = data.users.map(u => `
+      <tr>
+        <td style="color:var(--gray)">#${u.id}</td>
+        <td><strong>${u.first_name} ${u.last_name}</strong></td>
+        <td style="color:var(--gray)">${u.email}</td>
+        <td><span style="color:var(--orange);font-weight:700">${u.booking_count}</span></td>
+        <td style="color:var(--gray);font-size:0.75rem">${u.created_at.slice(0,10)}</td>
+      </tr>
+    `).join('');
+  }
+
+  async function adminCancel(id, btn) {
+    if (!confirm(`Cancel booking #${id}?`)) return;
+    btn.textContent = '…'; btn.disabled = true;
+    const res  = await fetch(`${API}/admin.php?action=cancel_booking`, {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'Authorization': `Bearer ${adminToken}` },
+      body: JSON.stringify({ booking_id: id })
+    });
+    const data = await res.json();
+    if (data.error) { alert(data.error); btn.textContent='Cancel'; btn.disabled=false; return; }
+    loadBookings(); loadStats();
+  }
+
+  function showTab(tab, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-bookings').style.display = tab === 'bookings' ? 'block' : 'none';
+    document.getElementById('tab-users').style.display    = tab === 'users'    ? 'block' : 'none';
+    if (tab === 'users') loadUsers();
+  }
+}

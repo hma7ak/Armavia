@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Check-In — ArmAvia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit">ARM<span>AVIA</span></a></div>
+  <ul>
+    <li><a href="index.html">Flights</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+    <li><a href="my-trips.html">My Trips</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="checkin.html" style="color:var(--orange);font-weight:700">Check-In ✈</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth">
+    <button class="nav-btn-outline" onclick="openAuth('login')">Log In</button>
+    <button class="nav-btn" onclick="openAuth('register')">Sign Up</button>
+  </div>
+  <div class="nav-user" id="nav-user">
+    <div class="nav-avatar" id="nav-avatar">A</div>
+    <span class="nav-username" id="nav-username">User</span>
+    <button class="nav-signout" onclick="signOut()">Sign out</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-tag">🛫 Online Check-In</div>
+    <h1 class="page-title">WEB <span>CHECK-IN</span></h1>
+    <p class="page-subtitle">Select or change your seat and get your boarding pass — all online, up to 24 hours before departure.</p>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- Step indicator -->
+  <div class="checkin-steps" id="step-bar">
+    <div class="checkin-step active" id="cs1">
+      <div class="checkin-step-num">1</div>
+      <div class="checkin-step-line"></div>
+      <div class="checkin-step-label">Find Booking</div>
+    </div>
+    <div class="checkin-step" id="cs2">
+      <div class="checkin-step-num">2</div>
+      <div class="checkin-step-line"></div>
+      <div class="checkin-step-label">Choose Seat</div>
+    </div>
+    <div class="checkin-step" id="cs3">
+      <div class="checkin-step-num">3</div>
+      <div class="checkin-step-line"></div>
+      <div class="checkin-step-label">Confirm</div>
+    </div>
+    <div class="checkin-step" id="cs4">
+      <div class="checkin-step-num">✓</div>
+      <div class="checkin-step-label">Boarding Pass</div>
+    </div>
+  </div>
+
+  <!-- ── STEP 1: FIND BOOKING ── -->
+  <div id="step1-section">
+    <div class="checkin-lookup">
+      <h3>FIND YOUR <span>BOOKING</span></h3>
+      <p>Enter your booking number and last name, or log in to see your trips.</p>
+
+      <div class="auth-error" id="lookup-error" style="display:none;margin-bottom:14px"></div>
+
+      <div class="auth-field">
+        <label>Booking Number</label>
+        <input type="text" id="booking-num" placeholder="e.g. 12" style="width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:white;font-family:'Sora',sans-serif;font-size:0.9rem;outline:none" />
+      </div>
+      <div class="auth-field" style="margin-top:12px">
+        <label>Last Name</label>
+        <input type="text" id="lookup-lastname" placeholder="e.g. Petrosyan" style="width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:white;font-family:'Sora',sans-serif;font-size:0.9rem;outline:none" onkeydown="if(event.key==='Enter')findBooking()" />
+      </div>
+      <button class="auth-submit" style="margin-top:16px" onclick="findBooking()" id="lookup-btn">FIND BOOKING</button>
+
+      <div style="text-align:center;margin-top:20px;color:var(--gray);font-size:0.8rem">
+        — or —
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="my-trips.html" style="color:var(--orange);font-weight:600;font-size:0.85rem;text-decoration:none">View My Trips →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: SEAT SELECTION ── -->
+  <div id="step2-section" style="display:none">
+    <div class="found-booking">
+
+      <!-- Flight info card -->
+      <div class="booking-info-card" id="flight-info-card">
+        <div>
+          <div class="bic-city" id="ci-from">EVN</div>
+          <div class="bic-cityname" id="ci-fromname">Yerevan</div>
+          <div class="bic-meta" style="margin-top:10px">
+            <div>Booking <strong id="ci-bookingid">#1</strong></div>
+            <div>Passenger <strong id="ci-passenger">—</strong></div>
+          </div>
+        </div>
+        <div class="bic-center">
+          <div class="bic-flight" id="ci-flight">A9-101</div>
+          <div class="bic-arrow">✈</div>
+          <div class="bic-dur" id="ci-dur">45 min</div>
+          <div style="margin-top:8px"><span class="trip-badge badge-confirmed" id="ci-status">confirmed</span></div>
+        </div>
+        <div class="bic-right">
+          <div class="bic-city" id="ci-to">LWN</div>
+          <div class="bic-cityname" id="ci-toname">Gyumri</div>
+          <div class="bic-meta" style="margin-top:10px">
+            <div>Date <strong id="ci-date">—</strong></div>
+            <div>Departs <strong id="ci-time">—</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seat picker -->
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:28px">
+        <div class="seat-section-title">SELECT YOUR <span>SEAT</span></div>
+
+        <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center;flex-wrap:wrap">
+          <div class="legend-item"><div class="legend-box lb-available"></div> Available</div>
+          <div class="legend-item"><div class="legend-box lb-selected"></div> Your Seat</div>
+          <div class="legend-item"><div class="legend-box lb-taken"></div> Taken</div>
+          <div class="legend-item"><div class="legend-box lb-exit"></div> Exit Row</div>
+          <div class="legend-item"><div class="legend-box" style="background:rgba(0,150,255,0.25);border:1px solid rgba(0,150,255,0.5)"></div> Current</div>
+        </div>
+
+        <div class="cabin-wrap">
+          <div class="plane-nose">✈ FRONT</div>
+          <div class="cabin-body">
+            <div class="col-headers">
+              <div class="col-spacer"></div>
+              <div class="col-lbl">A</div><div class="col-lbl">B</div><div class="col-lbl">C</div>
+              <div class="col-aisle"></div>
+              <div class="col-lbl">D</div><div class="col-lbl">E</div><div class="col-lbl">F</div>
+              <div class="col-spacer"></div>
+            </div>
+            <div id="ci-cabin-rows"></div>
+          </div>
+          <div class="plane-tail"></div>
+        </div>
+
+        <div class="seat-summary" style="margin-top:20px">
+          <div class="seat-selected-info">
+            <strong id="ci-selected-label">—</strong>
+            <span id="ci-selected-sub">No seat selected</span>
+          </div>
+          <button class="seat-continue-btn" id="ci-continue-btn" onclick="goToConfirm()">CONFIRM SEAT →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: CONFIRM ── -->
+  <div id="step3-section" style="display:none">
+    <div style="max-width:520px;margin:0 auto;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:20px;padding:36px">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;margin-bottom:6px">CONFIRM <span style="color:var(--orange)">CHECK-IN</span></h3>
+      <p style="color:var(--gray);font-size:0.82rem;margin-bottom:24px">Please review your seat selection before confirming.</p>
+
+      <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:20px;margin-bottom:20px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div>
+            <div style="font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Flight</div>
+            <div style="font-weight:700" id="conf-flight">—</div>
+          </div>
+          <div>
+            <div style="font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Route</div>
+            <div style="font-weight:700" id="conf-route">—</div>
+          </div>
+          <div>
+            <div style="font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Date & Time</div>
+            <div style="font-weight:700" id="conf-date">—</div>
+          </div>
+          <div>
+            <div style="font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Passenger</div>
+            <div style="font-weight:700" id="conf-passenger">—</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Selected Seat</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--orange);letter-spacing:2px" id="conf-seat">—</div>
+            <div style="font-size:0.75rem;color:var(--gray)" id="conf-seattype">—</div>
+          </div>
+          <div style="font-size:3rem">💺</div>
+        </div>
+      </div>
+
+      <div class="auth-error" id="confirm-error" style="display:none;margin-bottom:14px"></div>
+
+      <div style="display:flex;gap:12px">
+        <button class="checkin-confirm-btn" onclick="doCheckin()" id="checkin-btn">✅ CONFIRM CHECK-IN</button>
+      </div>
+      <button style="width:100%;background:transparent;border:none;color:var(--gray);font-family:'Sora',sans-serif;font-size:0.82rem;cursor:pointer;margin-top:12px;padding:8px" onclick="backToSeat()">← Change Seat</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: BOARDING PASS ── -->
+  <div id="step4-section" style="display:none">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:3rem;margin-bottom:10px">🎉</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--orange)">CHECK-IN COMPLETE!</div>
+      <div style="color:var(--gray);font-size:0.88rem;margin-top:6px">Your boarding pass is ready. Please arrive at the gate 30 minutes before departure.</div>
+    </div>
+
+    <!-- Boarding Pass -->
+    <div class="boarding-pass" id="boarding-pass">
+      <div class="bp-header">
+        <div>
+          <div class="bp-logo">ARM<span style="color:rgba(255,255,255,0.7)">AVIA</span></div>
+          <div class="bp-title">Boarding Pass</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:0.7rem;color:rgba(255,255,255,0.7);letter-spacing:1px">ONLINE CHECK-IN</div>
+          <div style="font-size:0.8rem;font-weight:700;color:white" id="bp-checkin-time">—</div>
+        </div>
+      </div>
+
+      <div class="bp-body">
+        <div class="bp-route">
+          <div>
+            <div class="bp-city" id="bp-from">EVN</div>
+            <div class="bp-cityname" id="bp-fromname">Yerevan</div>
+          </div>
+          <div class="bp-plane">✈</div>
+          <div style="text-align:right">
+            <div class="bp-city" id="bp-to">LWN</div>
+            <div class="bp-cityname" id="bp-toname">Gyumri</div>
+          </div>
+        </div>
+
+        <div class="bp-grid">
+          <div>
+            <div class="bp-field-label">Passenger</div>
+            <div class="bp-field-value" id="bp-passenger">—</div>
+          </div>
+          <div>
+            <div class="bp-field-label">Flight</div>
+            <div class="bp-field-value" id="bp-flight">—</div>
+          </div>
+          <div>
+            <div class="bp-field-label">Date</div>
+            <div class="bp-field-value" id="bp-date">—</div>
+          </div>
+          <div>
+            <div class="bp-field-label">Departs</div>
+            <div class="bp-field-value" id="bp-time">—</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <div class="bp-field-label">Seat</div>
+            <div class="bp-seat-big" id="bp-seat">—</div>
+            <div style="font-size:0.72rem;color:var(--gray)" id="bp-seattype">—</div>
+          </div>
+          <div style="text-align:right">
+            <div class="bp-field-label">Booking Ref</div>
+            <div class="bp-field-value" id="bp-ref">—</div>
+          </div>
+        </div>
+
+        <hr class="bp-divider">
+
+        <div class="bp-barcode" id="bp-barcode"></div>
+        <div class="bp-barcode-text" id="bp-barcode-text">ARMAVIA</div>
+      </div>
+    </div>
+
+    <div style="max-width:560px;margin:20px auto 0;display:flex;gap:12px">
+      <button class="checkin-confirm-btn" onclick="window.print()" style="flex:1">🖨 PRINT BOARDING PASS</button>
+      <a href="my-trips.html" class="checkin-confirm-btn" style="flex:1;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center">📋 MY TRIPS</a>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="auth-modal">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="atab-login" onclick="switchAuthTab('login')">Log In</button>
+      <button class="auth-tab" id="atab-register" onclick="switchAuthTab('register')">Sign Up</button>
+    </div>
+    <div class="auth-panel show" id="panel-login">
+      <div class="auth-title">WELCOME <span>BACK</span></div>
+      <div class="auth-sub">Log in to manage your bookings.</div>
+      <div class="auth-error" id="login-error"></div>
+      <div class="auth-field"><label>Email</label><input type="email" id="login-email" placeholder="your@email.com"/></div>
+      <div class="auth-field"><label>Password</label><div class="pw-toggle"><input type="password" id="login-pw" placeholder="••••••••"/><button class="pw-eye" onclick="togglePw('login-pw',this)">👁</button></div></div>
+      <button class="auth-submit" onclick="doLogin()">LOG IN</button>
+      <div class="auth-switch">No account? <a onclick="switchAuthTab('register')">Sign up</a></div>
+    </div>
+    <div class="auth-panel" id="panel-register">
+      <div class="auth-success-wrap" id="reg-success"><div class="success-icon">✅</div><h3>ACCOUNT CREATED!</h3><p>You are now logged in.</p></div>
+      <div id="reg-form">
+        <div class="auth-title">CREATE <span>ACCOUNT</span></div>
+        <div class="auth-sub">Join ArmAvia for free.</div>
+        <div class="auth-error" id="reg-error"></div>
+        <div class="auth-field-row">
+          <div class="auth-field"><label>First Name</label><input type="text" id="reg-fname" placeholder="Ani"/></div>
+          <div class="auth-field"><label>Last Name</label><input type="text" id="reg-lname" placeholder="Petrosyan"/></div>
+        </div>
+        <div class="auth-field"><label>Email</label><input type="email" id="reg-email" placeholder="your@email.com"/></div>
+        <div class="auth-field"><label>Password</label><div class="pw-toggle"><input type="password" id="reg-pw" placeholder="Min. 6 chars"/><button class="pw-eye" onclick="togglePw('reg-pw',this)">👁</button></div></div>
+        <div class="auth-field"><label>Confirm Password</label><div class="pw-toggle"><input type="password" id="reg-pw2" placeholder="Repeat"/><button class="pw-eye" onclick="togglePw('reg-pw2',this)">👁</button></div></div>
+        <button class="auth-submit" onclick="doRegister()">CREATE ACCOUNT</button>
+        <div class="auth-switch">Have account? <a onclick="switchAuthTab('login')">Log in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">ARM<span>AVIA</span></div>
+  <p>© 2026 ArmAvia Domestic Airlines · Yerevan, Armenia</p>
+  <p style="color:var(--gray);font-size:0.75rem;">Demo website</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
