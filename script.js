@@ -432,12 +432,17 @@
   const API = 'api'; // relative path — works when file is in XAMPP htdocs/armavia/
 
   // Restore session on page load
-  (function restoreSession() {
+  function restoreSession() {
     const saved = localStorage.getItem('armavia_user');
     if (authToken && saved) {
       try { loginSuccess(JSON.parse(saved), false); } catch(e) {}
     }
-  })();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreSession);
+  } else {
+    restoreSession();
+  }
 
   async function apiPost(endpoint, params, body) {
     const url = `${API}/${endpoint}.php?action=${params}`;
@@ -584,7 +589,9 @@
 // ═══════════════════════════════════════════
 // SCHEDULE PAGE
 // ═══════════════════════════════════════════
-if (document.getElementById('schedule-body')) {
+function initSchedulePage() {
+  if (!document.getElementById('schedule-body')) return;
+  
   const dayLabels = ['M','T','W','T','F','S','S'];
 
   const schedules = [
@@ -633,9 +640,9 @@ if (document.getElementById('schedule-body')) {
     { num:'A9-A02', from:'MGR', to:'EVN', dep:'09:30', arr:'10:45', dur:'75 min', days:[1,0,1,0,0,1,0], price:'AMD 14,500' },
   ];
 
-  function renderTable() {
-    const ff = document.getElementById('filter-from').value;
-    const ft = document.getElementById('filter-to').value;
+  window.renderTable = function renderTable() {
+    const ff = document.getElementById('filter-from')?.value || '';
+    const ft = document.getElementById('filter-to')?.value || '';
     const filtered = schedules.filter(s => (!ff || s.from === ff) && (!ft || s.to === ft));
     const tbody = document.getElementById('schedule-body');
     if (!filtered.length) {
@@ -657,13 +664,19 @@ if (document.getElementById('schedule-body')) {
     `).join('');
   }
 
-  function resetFilters() {
+  window.resetFilters = function resetFilters() {
     document.getElementById('filter-from').value = '';
     document.getElementById('filter-to').value = '';
     renderTable();
   }
 
   renderTable();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSchedulePage);
+} else {
+  initSchedulePage();
 }
 
 // ═══════════════════════════════════════════
