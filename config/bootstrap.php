@@ -25,13 +25,35 @@ function jwtEncode(array $payload): string {
 }
 
 function jwtDecode(string $token): ?array {
+    if (!$token) return null;
+    
     $parts = explode('.', $token);
-    if (count($parts) !== 3) return null;
+    if (count($parts) !== 3) {
+        error_log("JWT: Wrong part count: " . count($parts));
+        return null;
+    }
+    
     [$header, $payload, $sig] = $parts;
     $expected = base64url(hash_hmac('sha256', "$header.$payload", JWT_SECRET, true));
-    if (!hash_equals($expected, $sig)) return null;
+    
+    if (!hash_equals($expected, $sig)) {
+        error_log("JWT: Signature mismatch!");
+        error_log("Expected sig: " . substr($expected, 0, 20));
+        error_log("Got sig: " . substr($sig, 0, 20));
+        return null;
+    }
+    
     $data = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
-    if (!$data || (isset($data['exp']) && $data['exp'] < time())) return null;
+    if (!$data) {
+        error_log("JWT: Failed to decode payload");
+        return null;
+    }
+    
+    if (isset($data['exp']) && $data['exp'] < time()) {
+        error_log("JWT: Token expired! exp=" . $data['exp'] . " now=" . time());
+        return null;
+    }
+    
     return $data;
 }
 
@@ -41,12 +63,30 @@ function base64url(string $data): string {
 
 // ── Auth guard ────────────────────────────────
 function requireAuth(): array {
-    $header = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+    // Try multiple sources for Authorization header
+    $header = $_SERVER['HTTP_AUTHORIZATION'] ?? 
+              $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? 
+              $_ENV['HTTP_AUTHORIZATION'] ?? '';
+    
     $token  = str_replace('Bearer ', '', $header);
+    
+    // Debug log
+    error_log("\n=== AUTH DEBUG ===");
+    error_log("Authorization header: " . ($header ? substr($header, 0, 30) . '...' : 'MISSING'));
+    error_log("HTTP_AUTHORIZATION env: " . (isset($_SERVER['HTTP_AUTHORIZATION']) ? 'YES' : 'NO'));
+    error_log("REDIRECT_HTTP_AUTHORIZATION env: " . (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION']) ? 'YES' : 'NO'));
+    error_log("Token after strip: " . ($token ? substr($token, 0, 30) . '...' : 'EMPTY'));
+    error_log("JWT_SECRET: " . JWT_SECRET);
+    
     $data   = jwtDecode($token);
+    
+    error_log("jwtDecode result: " . ($data ? 'SUCCESS' : 'FAILED'));
+    if ($data) error_log("Token data sub: " . ($data['sub'] ?? 'MISSING'));
+    error_log("=== END DEBUG ===\n");
+    
     if (!$data) {
         http_response_code(401);
-        die(json_encode(['error' => 'Unauthorized. Please log in.']));
+        die(json_encode(['error' => 'Unauthorized. Please log in.', 'debug' => 'Token validation failed']));
     }
     return $data;
 }

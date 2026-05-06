@@ -75,6 +75,9 @@ if ($action === 'login') {
     if (!$user || !password_verify($password, $user['password']))
         fail('Invalid email or password.', 401);
 
+    if ($user['blocked'])
+        fail('This account has been blocked. Contact support for more information.', 403);
+
     $token = jwtEncode([
         'sub'        => $user['id'],
         'email'      => $user['email'],

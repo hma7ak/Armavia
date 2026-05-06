@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — ArmAvia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+  <div class="logo"><a href="index.html" class="logo a">ARM<span>AVIA</span></a></div>
+  <ul>
+    <li><a href="index.html">Flights</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+    <li><a href="my-trips.html">My Trips</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="checkin.html" class="checkin-link">Check-In ✈</a></li>
+  </ul>
+  <div class="admin-header-controls">
+    <span class="admin-badge" id="admin-badge">⚙ Admin</span>
+    <button class="nav-btn-outline admin-logout-btn" id="admin-logout-btn" onclick="adminLogout()">Log Out</button>
+  </div>
+</nav>
+</header>
+
+<main>
+<!-- ADMIN LOGIN -->
+<div id="admin-login-section">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-tag">🔐 Restricted</div>
+      <h1 class="page-title">ADMIN <span>PANEL</span></h1>
+      <p class="page-subtitle">Authorized personnel only.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="admin-login-wrap">
+      <div class="admin-login-card">
+        <h2>ADMIN <span>LOGIN</span></h2>
+        <p>Enter your admin credentials to continue.</p>
+        <div class="auth-error" id="admin-login-error"></div>
+        <div class="auth-field contact-field-group">
+          <label>Username</label>
+          <input type="text" id="admin-user" placeholder="admin" class="admin-input" />
+        </div>
+        <div class="auth-field contact-field-group">
+          <label>Password</label>
+          <input type="password" id="admin-pass" placeholder="••••••••" class="admin-input" onkeydown="if(event.key==='Enter')doAdminLogin()" />
+        </div>
+        <button class="auth-submit" onclick="doAdminLogin()">LOG IN</button>
+        <p>Default: admin / armavia2026</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin-dashboard" class="admin-dashboard">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-tag">⚙ Admin Panel</div>
+      <h1 class="page-title">DASHBOARD <span>OVERVIEW</span></h1>
+      <p class="page-subtitle">Manage bookings, users and monitor ArmAvia operations.</p>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- Stats -->
+    <div class="admin-grid" id="stats-grid">
+      <div class="stat-card"><div class="stat-icon">🎫</div><div class="stat-value" id="s-total">…</div><div class="stat-label">Total Bookings</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="s-confirmed">…</div><div class="stat-label">Confirmed</div></div>
+      <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-value" id="s-users">…</div><div class="stat-label">Registered Users</div></div>
+      <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-value" id="s-today">…</div><div class="stat-label">Booked Today</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="tab active" onclick="showTab('bookings', this)">All Bookings</button>
+      <button class="tab" onclick="showTab('users', this)">Users</button>
+      <button class="tab" onclick="showTab('flights', this)">Flights</button>
+    </div>
+
+    <!-- Bookings Table -->
+    <div id="tab-bookings">
+      <div class="admin-section-title">ALL <span>BOOKINGS</span></div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Passenger</th>
+              <th>Flight</th>
+              <th>Route</th>
+              <th>Date</th>
+              <th>Seat</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Booked At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <tr><td colspan="10" class="loading-cell"><div class="spinner"></div>Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div id="tab-users" style="display:none">
+      <div class="admin-section-title">REGISTERED <span>USERS</span></div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Bookings</th>
+              <th>Joined</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="7" class="loading-cell"><div class="spinner"></div>Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Flights Table -->
+    <div id="tab-flights" style="display:none">
+      <div class="admin-section-title">FLIGHT <span>MANAGEMENT</span></div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Flight</th>
+              <th>Route</th>
+              <th>Dep Time</th>
+              <th>Arr Time</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="flights-tbody">
+            <tr><td colspan="8" class="loading-cell"><div class="spinner"></div>Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+</div>
+
+<footer>
+  <div class="footer-logo">ARM<span>AVIA</span></div>
+  <p>© 2026 ArmAvia Domestic Airlines · Yerevan, Armenia</p>
+  <p>Admin Panel</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

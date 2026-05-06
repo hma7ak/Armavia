@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Trips — ArmAvia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+  <div class="logo"><a href="index.html" class="logo a">ARM<span>AVIA</span></a></div>
+  <ul>
+    <li><a href="index.html">Flights</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+    <li><a href="my-trips.html" class="active">My Trips</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="checkin.html" class="checkin-link">Check-In ✈</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth">
+    <button class="nav-btn-outline" onclick="openAuth('login')">Log In</button>
+    <button class="nav-btn" onclick="openAuth('register')">Sign Up</button>
+  </div>
+  <div class="nav-user" id="nav-user">
+    <div class="nav-avatar" id="nav-avatar">A</div>
+    <span class="nav-username" id="nav-username">User</span>
+    <button class="nav-signout" onclick="signOut()">Sign out</button>
+  </div>
+</nav>
+</header>
+
+<main>
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-tag">✈ My Account</div>
+    <h1 class="page-title">MY <span>TRIPS</span></h1>
+    <p class="page-subtitle">View and manage all your ArmAvia bookings.</p>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- Not logged in state -->
+  <div id="not-logged-in" class="trips-not-logged-in">
+    <div class="trips-empty">
+      <div class="empty-icon">🔐</div>
+      <h3>SIGN IN TO VIEW TRIPS</h3>
+      <p>You need to be logged in to see your booking history.</p>
+      <button class="nav-btn trips-not-logged-in-link" onclick="openAuth('login')">Log In</button>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div id="trips-loading" style="display:none">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      Loading your trips…
+    </div>
+  </div>
+
+  <!-- Trips content -->
+  <div id="trips-content" style="display:none">
+    <div class="trips-filter">
+      <button class="filter-btn active" onclick="filterTrips('all', this)">All</button>
+      <button class="filter-btn" onclick="filterTrips('confirmed', this)">Confirmed</button>
+      <button class="filter-btn" onclick="filterTrips('cancelled', this)">Cancelled</button>
+    </div>
+    <div id="trips-list"></div>
+  </div>
+
+</div>
+
+<!-- AUTH MODAL (reused) -->
+<div class="auth-modal-overlay" id="auth-modal">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="atab-login" onclick="switchAuthTab('login')">Log In</button>
+      <button class="auth-tab" id="atab-register" onclick="switchAuthTab('register')">Sign Up</button>
+    </div>
+    <div class="auth-panel show" id="panel-login">
+      <div class="auth-title">WELCOME <span>BACK</span></div>
+      <div class="auth-sub">Log in to manage your bookings.</div>
+      <div class="auth-error" id="login-error"></div>
+      <div class="auth-field"><label>Email</label><input type="email" id="login-email" placeholder="your@email.com"/></div>
+      <div class="auth-field"><label>Password</label><div class="pw-toggle"><input type="password" id="login-pw" placeholder="••••••••"/><button class="pw-eye" onclick="togglePw('login-pw',this)">👁</button></div></div>
+      <button class="auth-submit" onclick="doLogin()">LOG IN</button>
+      <div class="auth-switch">No account? <a onclick="switchAuthTab('register')">Sign up</a></div>
+    </div>
+    <div class="auth-panel" id="panel-register">
+      <div class="auth-success-wrap" id="reg-success"><div class="success-icon">✅</div><h3>ACCOUNT CREATED!</h3><p>You are now logged in.</p></div>
+      <div id="reg-form">
+        <div class="auth-title">CREATE <span>ACCOUNT</span></div>
+        <div class="auth-sub">Join ArmAvia for free.</div>
+        <div class="auth-error" id="reg-error"></div>
+        <div class="auth-field-row">
+          <div class="auth-field"><label>First Name</label><input type="text" id="reg-fname" placeholder="Ani"/></div>
+          <div class="auth-field"><label>Last Name</label><input type="text" id="reg-lname" placeholder="Petrosyan"/></div>
+        </div>
+        <div class="auth-field"><label>Email</label><input type="email" id="reg-email" placeholder="your@email.com"/></div>
+        <div class="auth-field"><label>Password</label><div class="pw-toggle"><input type="password" id="reg-pw" placeholder="Min. 6 chars"/><button class="pw-eye" onclick="togglePw('reg-pw',this)">👁</button></div></div>
+        <div class="auth-field"><label>Confirm Password</label><div class="pw-toggle"><input type="password" id="reg-pw2" placeholder="Repeat"/><button class="pw-eye" onclick="togglePw('reg-pw2',this)">👁</button></div></div>
+        <button class="auth-submit" onclick="doRegister()">CREATE ACCOUNT</button>
+        <div class="auth-switch">Have account? <a onclick="switchAuthTab('login')">Log in</a></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+</div>
+
+<footer>
+  <div class="footer-logo">ARM<span>AVIA</span></div>
+  <p>© 2026 ArmAvia Domestic Airlines · Yerevan, Armenia</p>
+  <p style="color:var(--gray);font-size:0.75rem;">Demo website</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

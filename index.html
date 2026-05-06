@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hy">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,14 +11,15 @@
 <body>
 
 <!-- NAV -->
+<header>
 <nav>
-  <div class="logo">ARM<span>AVIA</span></div>
+  <div class="logo"><a href="index.html">ARM<span>AVIA</span></a></div>
   <ul>
     <li><a href="index.html" class="active">Flights</a></li>
-    <li><a href="pages/schedule.html">Schedule</a></li>
-    <li><a href="pages/my-trips.html">My Trips</a></li>
-    <li><a href="pages/contact.html">Contact</a></li>
-    <li><a href="pages/checkin.html" style="color:var(--orange);font-weight:700">Check-In</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+    <li><a href="my-trips.html">My Trips</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="checkin.html" class="checkin-link">Check-In</a></li>
   </ul>
   <div class="nav-auth" id="nav-auth">
     <button class="nav-btn-outline" onclick="openAuth('login')">Log In</button>
@@ -30,7 +31,9 @@
     <button class="nav-signout" onclick="signOut()">Sign out</button>
   </div>
 </nav>
+</header>
 
+<main>
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
@@ -177,6 +180,8 @@
       <div class="route-meta"><div class="route-price">AMD 11,200</div><div class="route-duration">55 min</div></div>
     </div>
   </div>
+</main>
+
 </div>
 
 <!-- FOOTER -->
@@ -315,19 +320,6 @@
 
       <h2>PAYMENT <span>DETAILS</span></h2>
       <p id="payment-summary" style="color:var(--gray);font-size:0.82rem;margin-bottom:20px"></p>
-
-      <!-- Card type selector -->
-      <div style="display:flex;gap:10px;margin-bottom:20px">
-        <div class="card-type-btn active" onclick="selectCard(this,'visa')" data-type="visa">
-          <span style="font-size:1.2rem">💳</span> Visa
-        </div>
-        <div class="card-type-btn" onclick="selectCard(this,'mastercard')" data-type="mastercard">
-          <span style="font-size:1.2rem">💳</span> Mastercard
-        </div>
-        <div class="card-type-btn" onclick="selectCard(this,'amex')" data-type="amex">
-          <span style="font-size:1.2rem">💳</span> Amex
-        </div>
-      </div>
 
       <!-- Visual card preview -->
       <div class="card-preview" id="card-preview">
