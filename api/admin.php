@@ -5,7 +5,10 @@
 //  GET  /api/admin.php?action=stats
 //  GET  /api/admin.php?action=bookings
 //  GET  /api/admin.php?action=users
+//  GET  /api/admin.php?action=flights
 //  POST /api/admin.php?action=cancel_booking
+//  POST /api/admin.php?action=toggle_block_user
+//  POST /api/admin.php?action=update_flight
 // =============================================
 
 require_once __DIR__ . '/../config/bootstrap.php';
@@ -82,7 +85,7 @@ if ($action === 'bookings') {
 // ── ALL USERS ─────────────────────────────────
 if ($action === 'users') {
     $stmt = $db->query(
-        "SELECT u.id, u.first_name, u.last_name, u.email, u.created_at,
+        "SELECT u.id, u.first_name, u.last_name, u.email, u.blocked, u.created_at,
                 COUNT(b.id) as booking_count
          FROM users u
          LEFT JOIN bookings b ON b.user_id = u.id
@@ -90,6 +93,45 @@ if ($action === 'users') {
          ORDER BY u.created_at DESC"
     );
     ok(['users' => $stmt->fetchAll()]);
+}
+
+// ── ALL FLIGHTS ───────────────────────────────
+if ($action === 'flights') {
+    $stmt = $db->query(
+        "SELECT * FROM flights ORDER BY flight_num ASC"
+    );
+    ok(['flights' => $stmt->fetchAll()]);
+}
+
+// ── BLOCK/UNBLOCK USER ────────────────────────
+if ($action === 'toggle_block_user') {
+    $body = jsonBody();
+    $id   = (int)($body['user_id'] ?? 0);
+    if (!$id) fail('user_id required.');
+    
+    $user = $db->prepare("SELECT blocked FROM users WHERE id=?")->execute([$id])->fetch();
+    if (!$user) fail('User not found.');
+    
+    $newBlocked = $user['blocked'] ? 0 : 1;
+    $db->prepare("UPDATE users SET blocked=? WHERE id=?")->execute([$newBlocked, $id]);
+    ok(['message' => $newBlocked ? 'User blocked.' : 'User unblocked.', 'blocked' => $newBlocked]);
+}
+
+// ── UPDATE FLIGHT ──────────────────────────────
+if ($action === 'update_flight') {
+    $body = jsonBody();
+    $id      = (int)($body['flight_id'] ?? 0);
+    $depTime = $body['dep_time'] ?? '';
+    $arrTime = $body['arr_time'] ?? '';
+    $duration= $body['duration'] ?? '';
+    $price   = $body['price'] ?? '';
+    
+    if (!$id) fail('flight_id required.');
+    if (!$depTime || !$arrTime || !$duration || !$price) fail('All fields required.');
+    
+    $db->prepare("UPDATE flights SET dep_time=?, arr_time=?, duration=?, price=? WHERE id=?")
+       ->execute([$depTime, $arrTime, $duration, $price, $id]);
+    ok(['message' => 'Flight updated.']);
 }
 
 // ── CANCEL BOOKING (admin) ────────────────────

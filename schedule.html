@@ -10,14 +10,15 @@
 </head>
 <body>
 
+<header>
 <nav>
-  <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit">ARM<span>AVIA</span></a></div>
+  <div class="logo"><a href="index.html">ARM<span>AVIA</span></a></div>
   <ul>
     <li><a href="index.html">Flights</a></li>
     <li><a href="schedule.html" class="active">Schedule</a></li>
     <li><a href="my-trips.html">My Trips</a></li>
     <li><a href="contact.html">Contact</a></li>
-    <li><a href="checkin.html" style="color:var(--orange);font-weight:700">Check-In ✈</a></li>
+    <li><a href="checkin.html" class="checkin-link">Check-In ✈</a></li>
   </ul>
   <div class="nav-auth" id="nav-auth">
     <button class="nav-btn-outline" onclick="openAuth('login')">Log In</button>
@@ -29,7 +30,9 @@
     <button class="nav-signout" onclick="signOut()">Sign out</button>
   </div>
 </nav>
+</header>
 
+<main>
 <div class="page-hero">
   <div class="page-hero-content">
     <div class="page-tag">📅 Timetable</div>
@@ -77,7 +80,7 @@
       </select>
     </div>
     <div>
-      <button class="search-btn" style="padding:13px 24px" onclick="resetFilters()">Reset</button>
+      <button class="search-btn" onclick="resetFilters()">Reset</button>
     </div>
   </div>
 
@@ -100,18 +103,19 @@
     </table>
   </div>
 
-  <div style="margin-top:28px;padding:20px 24px;background:rgba(255,255,255,0.03);border-radius:12px;border:1px solid rgba(255,255,255,0.07)">
-    <div style="font-size:0.75rem;color:var(--gray);margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Legend — Operating Days</div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap">
-      <span style="font-size:0.78rem;color:var(--gray)"><span class="day-badge" style="display:inline-block">M</span> Monday</span>
-      <span style="font-size:0.78rem;color:var(--gray)"><span class="day-badge" style="display:inline-block">T</span> Tuesday</span>
-      <span style="font-size:0.78rem;color:var(--gray)"><span class="day-badge" style="display:inline-block">W</span> Wednesday</span>
-      <span style="font-size:0.78rem;color:var(--gray)"><span class="day-badge" style="display:inline-block">T</span> Thursday</span>
-      <span style="font-size:0.78rem;color:var(--gray)"><span class="day-badge" style="display:inline-block">F</span> Friday</span>
-      <span style="font-size:0.78rem;color:var(--gray)"><span class="day-badge" style="display:inline-block">S</span> Saturday</span>
-      <span style="font-size:0.78rem;color:var(--gray)"><span class="day-badge" style="display:inline-block">S</span> Sunday</span>
+  <div class="schedule-legend">
+    <div class="schedule-legend-title">Legend — Operating Days</div>
+    <div class="schedule-legend-items">
+      <span class="schedule-legend-item"><span class="day-badge">M</span> Monday</span>
+      <span class="schedule-legend-item"><span class="day-badge">T</span> Tuesday</span>
+      <span class="schedule-legend-item"><span class="day-badge">W</span> Wednesday</span>
+      <span class="schedule-legend-item"><span class="day-badge">T</span> Thursday</span>
+      <span class="schedule-legend-item"><span class="day-badge">F</span> Friday</span>
+      <span class="schedule-legend-item"><span class="day-badge">S</span> Saturday</span>
+      <span class="schedule-legend-item"><span class="day-badge">S</span> Sunday</span>
     </div>
   </div>
+</main>
 </div>
 
 
@@ -151,10 +155,130 @@
     </div>
   </div>
 </div>
+
+<!-- BOOKING MODAL (Schedule) -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div id="modal-booking">
+      <div class="step-indicator" style="margin-bottom:18px">
+        <div class="step done"><div class="step-num">✓</div> Flight</div>
+        <div class="step-line"></div>
+        <div class="step active"><div class="step-num">2</div> Details</div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">3</div> Payment</div>
+      </div>
+      <h2>BOOK <span>FLIGHT</span></h2>
+      <p id="modal-desc">Complete your booking details below</p>
+      <div class="modal-field">
+        <label>Full Name</label>
+        <input type="text" placeholder="e.g. Ani Petrosyan" id="m-name" />
+      </div>
+      <div class="modal-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" id="m-email" />
+      </div>
+      <div class="modal-field">
+        <label>Passport / ID Number</label>
+        <input type="text" placeholder="AB1234567" id="m-pass" />
+      </div>
+      <div class="modal-row">
+        <button class="modal-confirm" onclick="proceedToPayment()">NEXT: PAYMENT →</button>
+        <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon">🎫</div>
+      <h3>BOOKING CONFIRMED!</h3>
+      <p>Your ticket has been sent to your email.<br>Welcome aboard ArmAvia!</p>
+      <button class="modal-confirm modal-close-full-width" onclick="closeModal()">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL (Schedule) -->
+<div class="modal-overlay" id="payment-modal">
+  <div class="modal modal-large">
+    <div id="payment-form">
+      <div class="step-indicator step-indicator-margin">
+        <div class="step done"><div class="step-num">✓</div> Flight</div>
+        <div class="step-line"></div>
+        <div class="step done"><div class="step-num">✓</div> Details</div>
+        <div class="step-line"></div>
+        <div class="step active"><div class="step-num">3</div> Payment</div>
+      </div>
+
+      <h2>PAYMENT <span>DETAILS</span></h2>
+      <p id="payment-summary" class="payment-summary-label"></p>
+
+      <div class="card-preview" id="card-preview">
+        <div class="card-preview-top">
+          <div class="card-chip">▬▬</div>
+          <div class="card-type-logo" id="card-logo">VISA</div>
+        </div>
+        <div class="card-number-display" id="card-display">•••• •••• •••• ••••</div>
+        <div class="card-preview-bottom">
+          <div>
+            <div class="card-preview-label">CARD HOLDER</div>
+            <div class="card-preview-value" id="card-name-display">FULL NAME</div>
+          </div>
+          <div>
+            <div class="card-preview-label">EXPIRES</div>
+            <div class="card-preview-value" id="card-exp-display">MM/YY</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-field modal-field-margin">
+        <label>Card Number</label>
+        <input type="text" id="p-card" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" class="card-input-spacing" />
+      </div>
+      <div class="modal-field">
+        <label>Cardholder Name</label>
+        <input type="text" id="p-name" placeholder="ANI PETROSYAN" oninput="updateCardPreview()" class="card-input-uppercase" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="modal-field">
+          <label>Expiry Date</label>
+          <input type="text" id="p-exp" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" />
+        </div>
+        <div class="modal-field">
+          <label>CVV</label>
+          <input type="text" id="p-cvv" placeholder="•••" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')" />
+        </div>
+      </div>
+
+      <div class="payment-total" id="payment-total">
+        <span>Total Amount</span>
+        <span id="payment-amount" class="payment-amount-display"></span>
+      </div>
+
+      <div class="payment-error" id="payment-error"></div>
+
+      <div class="modal-row modal-row-margin">
+        <button class="modal-confirm" id="pay-btn" onclick="processPayment()">🔒 PAY NOW</button>
+        <button class="modal-cancel" onclick="backToDetails()">← Back</button>
+      </div>
+      <p class="payment-security-notice">🔒 256-bit SSL encrypted · Demo only — no real charges</p>
+    </div>
+
+    <div id="payment-processing" class="payment-processing">
+      <div class="spinner"></div>
+      <div class="payment-processing-title">PROCESSING PAYMENT…</div>
+      <div class="payment-processing-note">Please do not close this window</div>
+    </div>
+
+    <div id="payment-success" class="payment-success">
+      <div style="font-size:3.5rem;margin-bottom:16px">🎉</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--orange)">PAYMENT SUCCESSFUL!</h2>
+      <p style="color:var(--gray);font-size:0.85rem;margin-top:8px" id="payment-success-msg"></p>
+      <button class="modal-confirm" style="margin-top:24px;width:100%" onclick="closePaymentModal()">VIEW MY TRIPS →</button>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="footer-logo">ARM<span>AVIA</span></div>
   <p>© 2026 ArmAvia Domestic Airlines · Yerevan, Armenia</p>
-  <p style="color:var(--gray);font-size:0.75rem;">Demo website</p>
 </footer>
 
 <script src="script.js"></script>

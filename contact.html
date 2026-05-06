@@ -10,14 +10,15 @@
 </head>
 <body>
 
+<header>
 <nav>
-  <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit">ARM<span>AVIA</span></a></div>
+  <div class="logo"><a href="index.html" class="logo a">ARM<span>AVIA</span></a></div>
   <ul>
     <li><a href="index.html">Flights</a></li>
     <li><a href="schedule.html">Schedule</a></li>
     <li><a href="my-trips.html">My Trips</a></li>
     <li><a href="contact.html" class="active">Contact</a></li>
-    <li><a href="checkin.html" style="color:var(--orange);font-weight:700">Check-In ✈</a></li>
+    <li><a href="checkin.html" class="checkin-link">Check-In ✈</a></li>
   </ul>
   <div class="nav-auth" id="nav-auth">
     <button class="nav-btn-outline" onclick="openAuth('login')">Log In</button>
@@ -29,7 +30,9 @@
     <button class="nav-signout" onclick="signOut()">Sign out</button>
   </div>
 </nav>
+</header>
 
+<main>
 <div class="page-hero">
   <div class="page-hero-content">
     <div class="page-tag">💬 Support</div>
@@ -47,7 +50,7 @@
         <div class="card-title">SEND A <span>MESSAGE</span></div>
         <div class="card-sub">Fill out the form and we'll get back to you within 24 hours.</div>
 
-        <div class="auth-error" id="form-error" style="display:none"></div>
+        <div class="auth-error contact-form-error" id="form-error"></div>
 
         <div class="auth-field">
           <label>Full Name</label>
@@ -174,7 +177,9 @@
         <div class="auth-switch">Have account? <a onclick="switchAuthTab('login')">Log in</a></div>
       </div>
     </div>
-  </div>
+ /main>
+
+< </div>
 </div>
 <footer>
   <div class="footer-logo">ARM<span>AVIA</span></div>

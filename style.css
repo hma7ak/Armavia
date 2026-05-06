@@ -46,6 +46,22 @@
   }
   .logo span { color: var(--orange); }
 
+  .logo a {
+  text-decoration: none;
+  color: inherit;
+}
+
+nav a.checkin-link {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.admin-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
   nav ul {
     list-style: none;
     display: flex;
@@ -1531,6 +1547,61 @@ nav ul a.active { color: var(--orange) !important; }
   vertical-align: middle;
 }
 .admin-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.flight-input {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,107,0,0.3);
+  color: var(--white);
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+.flight-input:focus {
+  outline: none;
+  border-color: var(--orange);
+  background: rgba(255,107,0,0.1);
+}
+
+.action-btn {
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  color: var(--white);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255,107,0,0.3);
+}
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: linear-gradient(135deg, #ff4444, #ff6666);
+  color: var(--white);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cancel-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255,68,68,0.3);
+}
+.cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .admin-tabs {
   display: flex;
   gap: 4px;
@@ -1955,3 +2026,301 @@ nav ul a.active { color: var(--orange) !important; }
 }
 .faq-item.open .faq-a { max-height: 200px; padding-bottom: 14px; }
 .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+/* ── INLINE STYLES (SCHEDULE PAGE) ─────────── */
+.logo a {
+  text-decoration: none;
+  color: inherit;
+}
+
+nav ul a.checkin-link {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.schedule-legend {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.schedule-legend-title {
+  font-size: 0.75rem;
+  color: var(--gray);
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.schedule-legend-items {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.schedule-legend-item {
+  font-size: 0.78rem;
+  color: var(--gray);
+}
+
+.schedule-legend-item .day-badge {
+  display: inline-block;
+}
+
+/* ── HTML INLINE STYLES EXTRACTS ───────────── */
+
+
+.admin-badge {
+  font-size: 0.75rem;
+  color: var(--orange);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: none;
+}
+
+.admin-badge.show {
+  display: block;
+}
+
+.admin-logout-btn {
+  display: none;
+}
+
+.admin-logout-btn.show {
+  display: block;
+}
+
+.admin-input {
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.admin-input:focus {
+  border-color: var(--orange);
+}
+
+.admin-dashboard {
+  display: none;
+}
+
+.admin-dashboard.show {
+  display: block;
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+}
+
+.loading-cell {
+  text-align: center;
+  color: var(--gray);
+  padding: 30px;
+}
+
+.loading-cell .spinner {
+  margin: 0 auto 8px;
+}
+
+.trips-not-logged-in {
+  display: none;
+}
+
+.trips-not-logged-in.show {
+  display: block;
+}
+
+.trips-not-logged-in p {
+  margin-bottom: 20px;
+}
+
+.trips-not-logged-in-link {
+  text-decoration: none;
+  display: inline-block;
+  padding: 10px 24px;
+}
+
+.contact-form-error {
+  display: none;
+}
+
+.contact-form-error.show {
+  display: block;
+}
+
+.contact-field-group {
+  text-align: left;
+}
+
+.payment-summary-text {
+  color: var(--gray);
+  font-size: 0.82rem;
+  margin-bottom: 20px;
+}
+
+.modal-close-btn {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.payment-form-wrapper {
+  display: none;
+}
+
+.payment-form-wrapper.show {
+  display: block;
+}
+
+.payment-processing-wrapper {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.payment-processing-wrapper.show {
+  display: block;
+}
+
+.payment-processing-wrapper .spinner {
+  margin: 0 auto 16px;
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+.payment-processing-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.payment-processing-note {
+  color: var(--gray);
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+.payment-success-wrapper {
+  display: none;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.payment-success-wrapper.show {
+  display: block;
+}
+
+.card-input-letter-spacing {
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+
+.card-input-uppercase {
+  text-transform: uppercase;
+}
+
+/* ── SCHEDULE PAGE PAYMENT MODAL ────────────── */
+.step-indicator-margin {
+  margin-bottom: 18px;
+}
+
+.modal-close-full-width {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.modal-large {
+  max-width: 500px;
+}
+
+.payment-summary-label {
+  color: var(--gray);
+  font-size: 0.82rem;
+  margin-bottom: 20px;
+}
+
+.card-emoji {
+  font-size: 1.2rem;
+}
+
+.card-input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.modal-field-margin {
+  margin-top: 18px;
+}
+
+.card-input-spacing {
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+
+.payment-amount-display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--orange);
+  letter-spacing: 1px;
+}
+
+.modal-row-margin {
+  margin-top: 16px;
+}
+
+.payment-security-notice {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--gray);
+  margin-top: 12px;
+}
+
+.payment-processing {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.payment-processing.show {
+  display: block;
+}
+
+.payment-processing .spinner {
+  margin: 0 auto 16px;
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+.payment-processing-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.payment-processing-note {
+  color: var(--gray);
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+.payment-success {
+  display: none;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.payment-success.show {
+  display: block;
+}

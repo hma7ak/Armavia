@@ -10,14 +10,15 @@
 </head>
 <body>
 
+<header>
 <nav>
-  <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit">ARM<span>AVIA</span></a></div>
+  <div class="logo"><a href="index.html" class="logo a">ARM<span>AVIA</span></a></div>
   <ul>
     <li><a href="index.html">Flights</a></li>
     <li><a href="schedule.html">Schedule</a></li>
     <li><a href="my-trips.html" class="active">My Trips</a></li>
     <li><a href="contact.html">Contact</a></li>
-    <li><a href="checkin.html" style="color:var(--orange);font-weight:700">Check-In ✈</a></li>
+    <li><a href="checkin.html" class="checkin-link">Check-In ✈</a></li>
   </ul>
   <div class="nav-auth" id="nav-auth">
     <button class="nav-btn-outline" onclick="openAuth('login')">Log In</button>
@@ -29,7 +30,9 @@
     <button class="nav-signout" onclick="signOut()">Sign out</button>
   </div>
 </nav>
+</header>
 
+<main>
 <div class="page-hero">
   <div class="page-hero-content">
     <div class="page-tag">✈ My Account</div>
@@ -41,12 +44,12 @@
 <div class="page-body">
 
   <!-- Not logged in state -->
-  <div id="not-logged-in" style="display:none">
+  <div id="not-logged-in" class="trips-not-logged-in">
     <div class="trips-empty">
       <div class="empty-icon">🔐</div>
       <h3>SIGN IN TO VIEW TRIPS</h3>
-      <p style="margin-bottom:20px">You need to be logged in to see your booking history.</p>
-      <button class="nav-btn" onclick="openAuth('login')">Log In</button>
+      <p>You need to be logged in to see your booking history.</p>
+      <button class="nav-btn trips-not-logged-in-link" onclick="openAuth('login')">Log In</button>
     </div>
   </div>
 
@@ -105,6 +108,8 @@
       </div>
     </div>
   </div>
+</main>
+
 </div>
 
 <footer>
